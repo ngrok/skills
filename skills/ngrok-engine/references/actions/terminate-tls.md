@@ -12,7 +12,7 @@ Control the behavior of TLS termination on your endpoints.
 
 | Field | Type | Required | Notes |
 | --- | --- | --- | --- |
-| `min_version` | string | no | The minimum TLS version to support. Must be one of `1.2` or `1.3`. |
+| `min_version` | string | no | The minimum TLS version to support. Must be one of `1.0`, `1.1`, `1.2`, or `1.3`. |
 | `max_version` | string | no | The maximum TLS version to support. Must be one of `1.2` or `1.3`. |
 | `server_private_key` | string | no | The PEM-encoded private key for the server if using a custom certificate (must be specified with `server_certificate`). Accepts CEL interpolation. |
 | `server_certificate` | string | no | The PEM-encoded certificate for the server if using a custom certificate (must be specified with `server_private_key`). Accepts CEL interpolation. |
