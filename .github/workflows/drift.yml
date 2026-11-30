@@ -70,7 +70,7 @@ jobs:
         with:
           persist-credentials: false
 
-      - uses: astral-sh/setup-uv@v10.3.3
+      - uses: astral-sh/setup-uv@v10.4.0
 
       - name: Check docs links, action types, and error codes
         run: uv run --with pyyaml==6.0.3 scripts/validate.py --docs
