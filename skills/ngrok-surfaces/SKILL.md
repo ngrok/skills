@@ -74,7 +74,7 @@ This order is for setup that you do for the user. Code that creates resources at
 
 ## Attribution
 
-Each `ngrok` command that you run starts with `NGROK_CLIENT_SOURCE=skills/{SKILL}`, as the examples in the references do. Replace `{SKILL}` with the task skill you are running, for example `skills/receive-webhooks`, or with `ngrok-surfaces` if no task skill sent you here.
+Each `ngrok` command that you run starts with `NGROK_CLIENT_SOURCE=skills/{SKILL}`, as the examples in the references do. Replace `{SKILL}` with the task skill you are running, for example `receive-webhooks`, or with `ngrok-surfaces` if no task skill sent you here.
 
 - The tag tells ngrok which skill started the endpoint or made the API call. It changes nothing else.
 - Always include it. The ngrok agent does not send it when `DO_NOT_TRACK` is set.
