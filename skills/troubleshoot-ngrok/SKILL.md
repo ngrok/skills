@@ -42,7 +42,8 @@ With the ngrok MCP server:
 | What happened to this one request? | `gw_get_traffic_inspector_request` with the request ID from the ngrok error page. |
 | Which requests failed? | `gw_query_traffic_inspector`: each row carries its ngrok error code. Filter by host, status, or path. |
 | TCP or TLS endpoint failures | `gw_query_connections` (it filters by error code), then `gw_get_connection`. |
-| Is the account at a limit? | `platform_get_enforced_limits`. `platform_get_usage` reports consumption, not caps. |
+| Is a TCP or TLS connection stalled? | `gw_get_connection_progress` with the `connection_id`: bytes over time, and how long since bytes last moved. |
+| Is the account at a limit? | `platform_get_limits`: each limit's cap, usage, status, and the error code it rejects with. Match the user's code to its row. |
 | Is the Traffic Policy valid? | `gw_validate_traffic_policy` reports each problem with its line and column. |
 
 Without the server, use the agent's own output (`NGROK_CLIENT_SOURCE=skills/troubleshoot-ngrok ngrok http <port> --log stdout`), the local inspector at `http://localhost:4040`, and the [dashboard](https://dashboard.ngrok.com).

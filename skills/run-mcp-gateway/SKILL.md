@@ -75,3 +75,4 @@ Prefix each `ngrok` command you run with `NGROK_CLIENT_SOURCE=skills/run-mcp-gat
 - This is distinct from `expose-localhost`: it needs per-provider auth and a persistent cloud endpoint, not a plain tunnel.
 - This is for the user's own MCP server. To connect ngrok's MCP server to the user's agent, see `ngrok-setup`.
 - Don't invent the transport - use the bundled `http-transport.ts` and adapt the user's `buildServer`.
+- To register an MCP server that already has a public HTTPS URL with ngrok's AI Gateway, use `aigw_create_mcp_server` on the ngrok MCP server instead. This skill does not cover the AI Gateway.

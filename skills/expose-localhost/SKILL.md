@@ -244,6 +244,8 @@ NGROK_CLIENT_SOURCE=skills/expose-localhost ngrok api reserved-addrs create --de
 NGROK_CLIENT_SOURCE=skills/expose-localhost ngrok tcp {PORT} --url tcp://{ADDR}
 ```
 
+If the ngrok MCP server is connected, reserve the address with `gw_reserve_tcp_address` instead, and do not ask for an API key. See "Account resources" in `ngrok-surfaces`.
+
 Reserved TCP addresses need a paid plan and keep billing until deleted.
 
 **Access control is different here.** OAuth and OWASP are HTTP-only and will not

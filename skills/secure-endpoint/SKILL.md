@@ -58,6 +58,10 @@ comparison: it matches a bare address (`'203.0.113.4'`) but never a CIDR, becaus
 matches nothing and the rule denies everyone. `restrict-ips` is what evaluates
 CIDRs. A CEL `in` test is fine for a couple of exact addresses.
 
+To share one allowlist across several endpoints, put the CIDRs in an IP policy and
+list its ID in `ip_policies` instead of `allow`. If the ngrok MCP server is
+connected, create it with `gw_create_ip_policy` and `gw_create_ip_policy_rule`.
+
 ### Block a path or condition (deny)
 
 ```yaml
