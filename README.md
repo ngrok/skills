@@ -6,6 +6,14 @@ Skills follow the [Agent Skills](https://agentskills.io/) format, so this repo w
 
 ## Installation
 
+With the ngrok agent installed, run:
+
+```bash
+ngrok setup ai-agents
+```
+
+It adds the skills and the ngrok MCP server to each coding agent it finds on your machine. Run it again to update the skills, or run `ngrok setup ai-agents --remove` to undo it.
+
 Any [Agent Skills](https://agentskills.io/)-compatible agent:
 
 ```bash
@@ -51,7 +59,7 @@ Two skills are reference material rather than tasks. The skills above load them 
 
 ## ngrok MCP server
 
-When the ngrok MCP server is connected, the skills use it to check your account's live state, such as endpoints, agents, and traffic, instead of asking you. The plugin installs include the server. To sign in or set it up another way, see the [ngrok MCP server docs](https://ngrok.com/docs/mcp-server).
+When the ngrok MCP server is connected, the skills use it to check your account's live state, such as endpoints, agents, and traffic, instead of asking you. `ngrok setup ai-agents` and the plugin installs include the server. To add only the server, run `ngrok setup ai-agents mcp`. To sign in or set it up another way, see the [ngrok MCP server docs](https://ngrok.com/docs/mcp-server).
 
 ## Usage
 
