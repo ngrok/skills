@@ -46,7 +46,11 @@ With the ngrok MCP server:
 | Is the account at a limit? | `platform_get_limits`: each limit's cap, usage, status, and the error code it rejects with. Match the user's code to its row. |
 | Is the Traffic Policy valid? | `gw_validate_traffic_policy` reports each problem with its line and column. |
 
-Without the server, use the agent's own output (`NGROK_CLIENT_SOURCE=skills/troubleshoot-ngrok ngrok http <port> --log stdout`), the local inspector at `http://localhost:4040`, and the [dashboard](https://dashboard.ngrok.com).
+Without the server, use the agent's own output, the local inspector at `http://localhost:4040`, and the [dashboard](https://dashboard.ngrok.com). To see the agent's output:
+
+```bash
+NGROK_CLIENT_SOURCE=skills/troubleshoot-ngrok ngrok http <port> --log stdout
+```
 
 Then apply the fix from the page, and send the failing request again to confirm.
 

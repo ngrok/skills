@@ -39,7 +39,11 @@ Cloud endpoint (not agent) is required here: providers connect on their own sche
    It needs `express` and `@modelcontextprotocol/sdk`. It binds loopback by default, so the process is reachable only through the local ngrok agent - pass `{ host }` to change that. stdio keeps working for local clients.
 
 2. **Run the server as an internal endpoint.** The `.internal` URL is what makes it internal - no extra binding flag:
-   `NGROK_CLIENT_SOURCE=skills/run-mcp-gateway ngrok http <port> --url https://mcp.internal --host-header=rewrite`
+
+   ```bash
+   NGROK_CLIENT_SOURCE=skills/run-mcp-gateway ngrok http <port> --url https://mcp.internal --host-header=rewrite
+   ```
+
    The `--host-header=rewrite` matters: traffic arriving via `forward-internal` carries `Host: mcp.internal`, which the MCP SDK's DNS-rebinding protection rejects by default.
 
 3. **Create a vault + one secret per provider.** These are tokens you generate (not the provider's API key), so you can tell providers apart:
@@ -74,5 +78,5 @@ Prefix each `ngrok` command you run with `NGROK_CLIENT_SOURCE=skills/run-mcp-gat
 
 - This is distinct from `expose-localhost`: it needs per-provider auth and a persistent cloud endpoint, not a plain tunnel.
 - This is for the user's own MCP server. To connect ngrok's MCP server to the user's agent, see `ngrok-setup`.
-- Don't invent the transport - use the bundled `http-transport.ts` and adapt the user's `buildServer`.
 - To register an MCP server that already has a public HTTPS URL with ngrok's AI Gateway, use `aigw_create_mcp_server` on the ngrok MCP server instead. This skill does not cover the AI Gateway.
+- Don't invent the transport - use the bundled `http-transport.ts` and adapt the user's `buildServer`.

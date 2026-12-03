@@ -262,7 +262,11 @@ on_tcp_connect:
             - 203.0.113.0/24
 ```
 
-Attach it the same way: `NGROK_CLIENT_SOURCE=skills/expose-localhost ngrok tcp {PORT} --traffic-policy-file .ngrok/traffic-policy.yml`
+Attach it the same way:
+
+```bash
+NGROK_CLIENT_SOURCE=skills/expose-localhost ngrok tcp {PORT} --traffic-policy-file .ngrok/traffic-policy.yml
+```
 
 ## Cloud Endpoints (Advanced)
 
@@ -270,7 +274,12 @@ Only use if the user explicitly needs a URL that persists after the agent stops 
 
 Requires the ngrok MCP server or an API key. If the user manages ngrok as code, add the endpoint there instead. If not, and the MCP server is connected, use it and do not ask for an API key: `gw_reserve_domain` and `gw_create_cloud_endpoint` replace steps 1 and 2, and `delete_resource` replaces step 4. Otherwise the user sets an API key with `ngrok config add-api-key <KEY>` (from https://dashboard.ngrok.com/api-keys). See `ngrok-surfaces` for the order to pick in.
 
-1. Reserve domain: `NGROK_CLIENT_SOURCE=skills/expose-localhost ngrok api reserved-domains create --domain "{DOMAIN}"`
+1. Reserve domain:
+
+   ```bash
+   NGROK_CLIENT_SOURCE=skills/expose-localhost ngrok api reserved-domains create --domain "{DOMAIN}"
+   ```
+
 2. Create cloud endpoint with a traffic policy that includes `forward-internal` as the **last** action:
 
 ```bash
@@ -285,8 +294,17 @@ The traffic policy must end with:
     url: https://{NAME}.internal
 ```
 
-3. Start the internal agent: `NGROK_CLIENT_SOURCE=skills/expose-localhost ngrok http {PORT} --url https://{NAME}.internal`
-4. Teardown: `NGROK_CLIENT_SOURCE=skills/expose-localhost ngrok api endpoints delete {ENDPOINT_ID}`
+3. Start the internal agent:
+
+   ```bash
+   NGROK_CLIENT_SOURCE=skills/expose-localhost ngrok http {PORT} --url https://{NAME}.internal
+   ```
+
+4. Teardown:
+
+   ```bash
+   NGROK_CLIENT_SOURCE=skills/expose-localhost ngrok api endpoints delete {ENDPOINT_ID}
+   ```
 
 ## Attribution
 
