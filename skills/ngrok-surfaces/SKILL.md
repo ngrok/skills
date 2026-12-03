@@ -85,5 +85,4 @@ Each `ngrok` command that you run starts with `NGROK_CLIENT_SOURCE=skills/{SKILL
 - Run the commands yourself when you have a shell; hand back the result, not instructions.
 - If the ngrok MCP server is connected, use it to check state before and after you apply on any surface: `gw_list_endpoints` or `get_resource` with the URL to confirm the endpoint is live, and `gw_validate_traffic_policy` to check a policy (see `ngrok-engine`).
 - Keep the policy in its own `policy.yaml` and reference it. That is what makes it portable when the user adds a second surface later, which they usually do.
-- TCP endpoints are **not** supported by the Kubernetes Operator. If the user needs TCP on k8s, surface that early rather than discovering it late.
 - Do not port config between surfaces from memory - the shapes differ enough to fail in ways that look like network problems. Read the target surface's reference file.

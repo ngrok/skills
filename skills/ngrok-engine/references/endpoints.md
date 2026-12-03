@@ -33,7 +33,6 @@ What changes for TCP:
 - **A TCP address is only needed for the public binding.** Internal and kubernetes-bound TCP endpoints do not need one.
 - **Internal TCP URLs require an explicit port**: `tcp://db.internal:5432`, not `tcp://db.internal`. HTTP internal URLs may omit it.
 - **The policy phase is `on_tcp_connect`,** not `on_http_request` - there is no request to inspect, so the connection is the unit. See `traffic-policy.md`.
-- **TCP endpoints are not supported by the Kubernetes Operator.** If the user is on the operator and needs TCP, that is a constraint to surface early, not discover late.
 
 Example: SSH on a device, kept off the public internet, fronted by a cloud endpoint on a reserved address.
 

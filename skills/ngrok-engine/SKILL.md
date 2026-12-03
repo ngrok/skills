@@ -31,7 +31,7 @@ The composed shape most jobs land on:
 
 **cloud endpoint (public, runs the policy) -> forward-internal -> internal endpoint -> local service**
 
-Protocol is a separate axis from type. HTTP is the default; TCP (SSH, RDP, databases) changes several things - a public TCP endpoint needs a reserved address, internal TCP URLs need an explicit port, the policy phase becomes `on_tcp_connect`, and the Kubernetes operator does not support TCP at all.
+Protocol is a separate axis from type. HTTP is the default; TCP (SSH, RDP, databases) changes several things - a public TCP endpoint needs a reserved address, internal TCP URLs need an explicit port, and the policy phase becomes `on_tcp_connect`.
 
 Full decision logic, bindings, and the TCP rules: `references/endpoints.md`.
 

@@ -8,8 +8,12 @@ objects or ngrok's CRDs.
 Authenticate the operator with an ngrok **API key and an agent authtoken** - it needs
 both.
 
-**TCP endpoints are not supported by the operator.** If the user needs TCP (SSH, RDP,
-a database) on Kubernetes, say so early.
+**TCP and TLS.** The operator exposes a Service of type `LoadBalancer` with
+`loadBalancerClass: ngrok` as a TCP endpoint, and reserves the TCP address for it.
+To get a TLS endpoint instead, set the annotation `ngrok.com/url: tls://<domain>`.
+For more control, set a `tcp://` or `tls://` URL on an `AgentEndpoint` or
+`CloudEndpoint`. See
+<https://ngrok.com/docs/gateway/k8s/guides/using-loadbalancers>.
 
 ## The common shape
 
