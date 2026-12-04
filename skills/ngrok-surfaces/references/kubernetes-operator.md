@@ -11,6 +11,8 @@ both.
 **TCP and TLS.** The operator exposes a Service of type `LoadBalancer` with
 `loadBalancerClass: ngrok` as a TCP endpoint, and reserves the TCP address for it.
 To get a TLS endpoint instead, set the annotation `ngrok.com/url: tls://<domain>`.
+The endpoint passes TLS through without terminating it, so the Service must serve
+TLS itself.
 For more control, set a `tcp://` or `tls://` URL on an `AgentEndpoint` or
 `CloudEndpoint`. See
 <https://ngrok.com/docs/gateway/k8s/guides/using-loadbalancers>.

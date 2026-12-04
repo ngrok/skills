@@ -237,16 +237,23 @@ ssh -p 12345 {USER}@1.tcp.ngrok.io
 Common ports: SSH `22`, RDP `3389`, PostgreSQL `5432`, MySQL `3306`.
 
 **The address changes on every restart.** For one that persists, reserve it first.
-ngrok assigns the hostname and port — unlike domains, you cannot choose them:
+ngrok assigns the hostname and port — unlike domains, you cannot choose them.
+Reserved TCP addresses need a paid plan and keep billing until deleted.
+
+Pick how to reserve it from "Account resources" in `ngrok-surfaces`. If the user
+manages ngrok as code, add the address there. If not, and the ngrok MCP server is
+connected, use `gw_reserve_tcp_address`, and do not ask for an API key. Otherwise,
+use an API key:
 
 ```bash
 NGROK_CLIENT_SOURCE=skills/expose-localhost ngrok api reserved-addrs create --description "SSH for {NAME}" --region us
-NGROK_CLIENT_SOURCE=skills/expose-localhost ngrok tcp {PORT} --url tcp://{ADDR}
 ```
 
-If the ngrok MCP server is connected, reserve the address with `gw_reserve_tcp_address` instead, and do not ask for an API key. See "Account resources" in `ngrok-surfaces`.
+Then start the endpoint on the address that the reservation returns:
 
-Reserved TCP addresses need a paid plan and keep billing until deleted.
+```bash
+NGROK_CLIENT_SOURCE=skills/expose-localhost ngrok tcp {PORT} --url tcp://{ADDR}
+```
 
 **Access control is different here.** OAuth and OWASP are HTTP-only and will not
 work. TCP policies run in the `on_tcp_connect` phase, where `restrict-ips` is the
@@ -262,10 +269,10 @@ on_tcp_connect:
             - 203.0.113.0/24
 ```
 
-Attach it the same way:
+Attach it the same way. If you reserved an address, keep `--url tcp://{ADDR}`:
 
 ```bash
-NGROK_CLIENT_SOURCE=skills/expose-localhost ngrok tcp {PORT} --traffic-policy-file .ngrok/traffic-policy.yml
+NGROK_CLIENT_SOURCE=skills/expose-localhost ngrok tcp {PORT} --url tcp://{ADDR} --traffic-policy-file .ngrok/traffic-policy.yml
 ```
 
 ## Cloud Endpoints (Advanced)

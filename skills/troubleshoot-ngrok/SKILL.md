@@ -68,6 +68,7 @@ The docs page has the full fix. These notes are what the page does not say.
 - **Works on localhost, 400 or rejected through the ngrok URL.** The app or dev server rejects the ngrok `Host` header. See `expose-localhost/references/TROUBLESHOOTING.md`. For internal endpoints, `--host-header=rewrite` (see `run-mcp-gateway`).
 - **Agent exits at once on start.** A credential problem (see `ngrok-setup`) or a config file that does not parse. Run `ngrok config check`.
 - **Traffic Policy has no effect.** The policy is not attached to the endpoint being hit, or an earlier rule ends the chain. Confirm the attachment on the user's surface (see `ngrok-surfaces`). See `ngrok-engine` for rule order.
+- **A TCP or TLS connection hangs with no error.** With the ngrok MCP server, find the connection with `gw_query_connections`, then call `gw_get_connection_progress` with its `connection_id`. It shows bytes over time, and how long since bytes last moved.
 - **TLS or certificate errors on an ngrok domain.** First check for an incident at [status.ngrok.com](https://status.ngrok.com). If there is none, something on the user's network is likely intercepting TLS: an ISP filter, a VPN, or endpoint security software on a managed machine. Ask the user to try another network, and to compare the certificate issuer with `openssl s_client -connect <host>:443 -servername <host>`.
 
 ## Attribution
