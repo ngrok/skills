@@ -987,9 +987,9 @@
         "required": false,
         "cel": false,
         "depth": 0,
-        "desc": "How often should ngrok refresh data about the authenticated user from the identity provider.",
+        "desc": "How often ngrok refreshes data about the authenticated user from the identity provider.",
         "values": [],
-        "raw": "\n\tHow often should ngrok refresh data about the authenticated user from the identity provider.\n"
+        "raw": "\n\tHow often ngrok refreshes data about the authenticated user from the identity provider.\n"
       },
       {
         "name": "allow_cors_preflight",
