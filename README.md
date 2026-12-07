@@ -51,7 +51,15 @@ Two skills are reference material rather than tasks. The skills above load them 
 
 ## ngrok MCP server
 
-When the ngrok MCP server is connected, the skills use it to check your account's live state, such as endpoints, agents, and traffic, instead of asking you. The plugin installs include the server. To sign in or set it up another way, see the [ngrok MCP server docs](https://ngrok.com/docs/mcp-server).
+Installing the plugin also installs the ngrok MCP server. The server assumes your ngrok user and has tools to do the following:
+- Check your account's live state, such as endpoints, agents, and traffic
+- Create and change resources in your ngrok account
+- Delete resources in your ngrok account
+- Change access to resources in your ngrok account
+- Send email invitations to join your ngrok account
+- Send feedback about the tools to ngrok
+
+The tools cannot make payments. Most clients ask you before a tool that changes your account runs. To keep the agent read-only, connect with an access token that has only read scopes. For every tool and the scope it needs, see [Tools and scopes](https://ngrok.com/docs/mcp-server/tools).
 
 ## Usage
 
