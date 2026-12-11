@@ -18,6 +18,49 @@ string (or a file path, where the SDK supports it).
 4. Attach the Traffic Policy.
 5. For a private receiver, give it a `.internal` URL.
 
+## Framework libraries
+
+For four frameworks, ngrok publishes a library on top of the SDK. In an app on one of
+them, use the library rather than writing SDK code by hand. Each one takes the app's own
+startup and shutdown, so the endpoint comes up and goes down with the app.
+
+| Framework | Detect | Install | Wire it in | Local port |
+| --- | --- | --- | --- | --- |
+| Next.js | `next` in `package.json` | `npm install @ngrok/nextjs` | Run `npx @ngrok/nextjs dev` instead of `next dev` | Still served |
+| FastAPI | `fastapi` in `pyproject.toml` or `requirements.txt` | `pip install ngrok-fastapi` | `ngrok_fastapi.attach(app, ngrok_fastapi.Config(port=8000))` after `app = FastAPI()` | Still served |
+| Axum | `axum` in `Cargo.toml` | `cargo add ngrok-axum` | `ngrok_axum::serve(app, ngrok_axum::Config::default()).await?` in place of `axum::serve` | Gone |
+| Gin | `github.com/gin-gonic/gin` in `go.mod` | `go get github.com/ngrok-samples/ngrok-gin` | `ngrokgin.Serve(ctx, router, ngrokgin.Config{})` in place of `router.Run()` | Gone |
+
+"Gone" means the library replaces the app's listener: the app answers only on its ngrok
+URL, not on `localhost`. Tell the user before you make that change.
+
+FastAPI's `Config(port=...)` is the port uvicorn serves on. It defaults to `8000`, so set
+it when the app runs elsewhere.
+
+Every library takes the same settings as the other surfaces, in its own config. The
+Traffic Policy body is the same YAML string everywhere:
+
+| Setting | Next.js (`ngrok.config.ts`) | FastAPI (`Config`) | Axum (`Config`) | Gin (`Config`) |
+| --- | --- | --- | --- | --- |
+| Reserved domain | `url` | `url` | `url` | `URL` |
+| Traffic Policy | `trafficPolicy` | `traffic_policy` | `traffic_policy` | `TrafficPolicy` |
+| Pooling | `pooling` | `pooling` | `pooling` | `Pooling` |
+| Binding | `binding` | not supported | `binding` | `Binding` |
+
+Each library reads the authtoken from `NGROK_AUTHTOKEN`. `@ngrok/nextjs` also reads it
+from `.env.local` in the project root. Without a reserved domain, each one uses the
+account's dev domain.
+
+For multiple endpoints, the full config, and working examples, read the library's
+README:
+
+- Next.js: <https://github.com/ngrok-samples/ngrok-nextjs>
+- FastAPI: <https://github.com/ngrok-samples/ngrok-fastapi>
+- Axum: <https://github.com/ngrok-samples/ngrok-axum>
+- Gin: <https://github.com/ngrok-samples/ngrok-gin>
+
+For any other framework, use the SDK for the app's language as below.
+
 ## Detecting the surface
 
 `package.json` with `@ngrok/ngrok`, a `pyproject.toml`/import of `ngrok`, a `go.mod`
