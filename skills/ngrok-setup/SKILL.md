@@ -47,7 +47,7 @@ If the user asks to connect it, run `ngrok setup ai-agents mcp` yourself. It reg
 - Tell the user that their coding agent may need a restart before the server shows up.
 - To set up only some coding agents, add `--harness`, for example `--harness claude_code,codex`. To preview without writing, add `--dry-run`.
 
-If the command does not exist (an older ngrok agent), or the output says the user's coding agent is not supported yet, give the user the commands for their client from the [MCP server docs](https://ngrok.com/docs/mcp-server) instead.
+If the command does not exist (ngrok agent older than 3.39.14), or the output says the user's coding agent is not supported yet, give the user the commands for their client from the [MCP server docs](https://ngrok.com/docs/mcp-server) instead.
 
 `ngrok setup ai-agents` with no argument also installs these skills in the other coding agents on the machine. `ngrok setup ai-agents --remove` takes out what it added.
 

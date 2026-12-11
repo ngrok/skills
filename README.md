@@ -1,40 +1,60 @@
-# ngrok Agent Skills
+# ngrok Skills
 
-A collection of skills for AI coding agents, covering how to expose local services, route and secure traffic, receive webhooks, and more.
-
-Skills follow the [Agent Skills](https://agentskills.io/) format, so this repo works as a standalone skill pack and as a plugin for Claude Code, Cursor, ChatGPT, and Codex.
+[Agent Skills](https://agentskills.io/) for exposing local services, routing and securing traffic, receiving webhooks, and more.
 
 ## Installation
 
-With the ngrok agent installed, run:
+<details open>
+<summary><strong>All coding agents on your machine</strong> (recommended)</summary>
+
+Requires ngrok agent 3.39.14 or later.
 
 ```bash
 ngrok setup ai-agents
 ```
 
-It adds the skills and the ngrok MCP server to each coding agent it finds on your machine. Run it again to update the skills, or run `ngrok setup ai-agents --remove` to undo it.
+Adds the skills and the ngrok MCP server to Claude Code, Codex, Copilot, Cursor, OpenCode, Pi, and Amp. Run it again to update. Run `ngrok setup ai-agents --remove` to undo.
 
-Any [Agent Skills](https://agentskills.io/)-compatible agent:
+</details>
+
+<details>
+<summary><strong>Claude Code</strong> (plugin, adds <code>/ngrok:*</code> slash commands)</summary>
+
+```
+/plugin marketplace add ngrok/skills
+/plugin install ngrok@ngrok
+```
+
+</details>
+
+<details>
+<summary><strong>Cursor</strong> (plugin)</summary>
+
+Customize → Plugins → Add marketplace → From GitHub Repository → `ngrok/skills`.
+
+</details>
+
+<details>
+<summary><strong>ChatGPT and Codex</strong> (plugin)</summary>
+
+```bash
+codex plugin marketplace add ngrok/skills
+```
+
+Restart, then install **ngrok** from the Plugins Directory.
+
+</details>
+
+<details>
+<summary><strong>Any other agent</strong></summary>
 
 ```bash
 npx skills add ngrok/skills
 ```
 
-Or install as a plugin:
+Works with any [Agent Skills](https://agentskills.io/)-compatible agent.
 
-- **Claude Code** (adds `/ngrok:*` slash commands):
-
-  ```
-  /plugin marketplace add ngrok/skills
-  /plugin install ngrok@ngrok
-  ```
-
-- **Cursor:** Customize → Plugins → Add marketplace → From GitHub Repository → `ngrok/skills`.
-- **ChatGPT and Codex:** run the command below, then restart and install **ngrok** from the Plugins Directory.
-
-  ```bash
-  codex plugin marketplace add ngrok/skills
-  ```
+</details>
 
 ## Skills
 
@@ -59,7 +79,15 @@ Two skills are reference material rather than tasks. The skills above load them 
 
 ## ngrok MCP server
 
-When the ngrok MCP server is connected, the skills use it to check your account's live state, such as endpoints, agents, and traffic, instead of asking you. `ngrok setup ai-agents` and the plugin installs include the server. To add only the server, run `ngrok setup ai-agents mcp`. To sign in or set it up another way, see the [ngrok MCP server docs](https://ngrok.com/docs/mcp-server).
+`ngrok setup ai-agents` and the plugin installs also install the ngrok MCP server. The server assumes your ngrok user and has tools to do the following:
+- Check your account's live state, such as endpoints, agents, and traffic
+- Create and change resources in your ngrok account
+- Delete resources in your ngrok account
+- Change access to resources in your ngrok account
+- Send email invitations to join your ngrok account
+- Send feedback about the tools to ngrok
+
+The tools cannot make payments. To keep the agent read-only, connect with an access token that has only read scopes. For every tool and the scope it needs, see [Tools and scopes](https://ngrok.com/docs/mcp-server/tools).
 
 ## Usage
 
@@ -79,30 +107,20 @@ Share my local server with Google OAuth so only people at @mycompany.com can acc
 Receive Stripe webhooks and deliver them to a service that isn't publicly reachable
 ```
 
-In Claude Code, you can also invoke a skill directly:
-
-```
-/ngrok:expose-localhost
-```
-
-Each skill contains:
-
-- `SKILL.md` — instructions for the agent
-- `references/` — supporting documentation (optional)
-
 ## Telemetry
 
-The skills tell ngrok which skill ran an ngrok command, so we can see how the skills are used and improve them. To opt out, set `DO_NOT_TRACK`:
+The skills tell ngrok which skill ran an ngrok command, so we can see how the skills are used and improve them. To opt out, set `DO_NOT_TRACK=1`
 
-```bash
-export DO_NOT_TRACK=1
-```
+## Development
 
-## Releases
+<details>
+<summary>Releases, version format, and assets</summary>
+
+### Releases
 
 Every merge to `main` that changes `skills/` (or the bundle script) publishes a dated release, after the same checks as a pull request (`.github/workflows/release.yml`). A maintainer can also run the workflow by hand from `main`. The newest release is always at `https://github.com/ngrok/skills/releases/latest`.
 
-### Version format
+#### Version format
 
 - **Tag.** The tag is `v` followed by the version, for example `v2026.11.04`.
 - **Version.** The version is the UTC date of the release run, written as `YYYY.MM.DD` with a zero-padded month and day.
@@ -114,7 +132,7 @@ Every merge to `main` that changes `skills/` (or the bundle script) publishes a 
 
 The reference implementation of the ordering rule is `version_key()` in [`scripts/next_version.py`](scripts/next_version.py). Anything that compares skills versions should implement the same rule.
 
-### Assets
+#### Assets
 
 Each release carries two files:
 
@@ -126,6 +144,8 @@ Each release carries two files:
 Releases are immutable: once published, a release's assets and tag cannot change.
 
 To fetch the newest release without the GitHub API, read the `Location` header of `https://github.com/ngrok/skills/releases/latest` without following it. It ends in `/releases/tag/v<version>`. Then download `https://github.com/ngrok/skills/releases/download/v<version>/skills.tar.gz` and `skills.tar.gz.sha256`.
+
+</details>
 
 ## License
 

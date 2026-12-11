@@ -74,7 +74,7 @@ This order is for setup that you do for the user. Code that creates resources at
 
 ## Attribution
 
-Each `ngrok` command that you run starts with `NGROK_CLIENT_SOURCE=skills/{SKILL}`, as the examples in the references do. Replace `{SKILL}` with the task skill you are running, for example `skills/receive-webhooks`, or with `ngrok-surfaces` if no task skill sent you here.
+Each `ngrok` command that you run starts with `NGROK_CLIENT_SOURCE=skills/{SKILL}`, as the examples in the references do. Replace `{SKILL}` with the task skill you are running, for example `receive-webhooks`, or with `ngrok-surfaces` if no task skill sent you here.
 
 - The tag tells ngrok which skill started the endpoint or made the API call. It changes nothing else.
 - Always include it. The ngrok agent does not send it when `DO_NOT_TRACK` is set.
@@ -85,5 +85,4 @@ Each `ngrok` command that you run starts with `NGROK_CLIENT_SOURCE=skills/{SKILL
 - Run the commands yourself when you have a shell; hand back the result, not instructions.
 - If the ngrok MCP server is connected, use it to check state before and after you apply on any surface: `gw_list_endpoints` or `get_resource` with the URL to confirm the endpoint is live, and `gw_validate_traffic_policy` to check a policy (see `ngrok-engine`).
 - Keep the policy in its own `policy.yaml` and reference it. That is what makes it portable when the user adds a second surface later, which they usually do.
-- TCP endpoints are **not** supported by the Kubernetes Operator. If the user needs TCP on k8s, surface that early rather than discovering it late.
 - Do not port config between surfaces from memory - the shapes differ enough to fail in ways that look like network problems. Read the target surface's reference file.

@@ -42,10 +42,15 @@ With the ngrok MCP server:
 | What happened to this one request? | `gw_get_traffic_inspector_request` with the request ID from the ngrok error page. |
 | Which requests failed? | `gw_query_traffic_inspector`: each row carries its ngrok error code. Filter by host, status, or path. |
 | TCP or TLS endpoint failures | `gw_query_connections` (it filters by error code), then `gw_get_connection`. |
-| Is the account at a limit? | `platform_get_enforced_limits`. `platform_get_usage` reports consumption, not caps. |
+| Is a TCP or TLS connection stalled? | `gw_get_connection_progress` with the `connection_id`: bytes over time, and how long since bytes last moved. |
+| Is the account at a limit? | `platform_get_limits`: each limit's cap, usage, status, and the error code it rejects with. Match the user's code to its row. |
 | Is the Traffic Policy valid? | `gw_validate_traffic_policy` reports each problem with its line and column. |
 
-Without the server, use the agent's own output (`NGROK_CLIENT_SOURCE=skills/troubleshoot-ngrok ngrok http <port> --log stdout`), the local inspector at `http://localhost:4040`, and the [dashboard](https://dashboard.ngrok.com).
+Without the server, use the agent's own output, the local inspector at `http://localhost:4040`, and the [dashboard](https://dashboard.ngrok.com). To see the agent's output:
+
+```bash
+NGROK_CLIENT_SOURCE=skills/troubleshoot-ngrok ngrok http <port> --log stdout
+```
 
 Then apply the fix from the page, and send the failing request again to confirm.
 
@@ -63,6 +68,7 @@ The docs page has the full fix. These notes are what the page does not say.
 - **Works on localhost, 400 or rejected through the ngrok URL.** The app or dev server rejects the ngrok `Host` header. See `expose-localhost/references/TROUBLESHOOTING.md`. For internal endpoints, `--host-header=rewrite` (see `run-mcp-gateway`).
 - **Agent exits at once on start.** A credential problem (see `ngrok-setup`) or a config file that does not parse. Run `ngrok config check`.
 - **Traffic Policy has no effect.** The policy is not attached to the endpoint being hit, or an earlier rule ends the chain. Confirm the attachment on the user's surface (see `ngrok-surfaces`). See `ngrok-engine` for rule order.
+- **A TCP or TLS connection hangs with no error.** With the ngrok MCP server, find the connection with `gw_query_connections`, then call `gw_get_connection_progress` with its `connection_id`. It shows bytes over time, and how long since bytes last moved.
 - **TLS or certificate errors on an ngrok domain.** First check for an incident at [status.ngrok.com](https://status.ngrok.com). If there is none, something on the user's network is likely intercepting TLS: an ISP filter, a VPN, or endpoint security software on a managed machine. Ask the user to try another network, and to compare the certificate issuer with `openssl s_client -connect <host>:443 -servername <host>`.
 
 ## Attribution
