@@ -39,7 +39,17 @@ Before you ask for an API key, check whether the ngrok MCP server is connected. 
 
 The two credentials are not interchangeable and have very different blast radii: an API key administers the account, an authtoken only starts agent sessions. If a call fails with an auth error, check which one is in play before rotating anything.
 
-**ngrok MCP server (OAuth):** gives you, the agent, access to the user's account with the user's role permissions. It can read and change resources, so keep the client's approval prompts on. It is a third credential, separate from both of the above. CLI authtokens and API keys do not authenticate it. The server is at `https://mcp.ngrok.com/mcp` (streamable HTTP) and is available on all plans, including free. If the user asks to connect it, give them the commands for their client from the [MCP server docs](https://ngrok.com/docs/mcp-server). Login is a browser step the user does themselves, like the authtoken.
+**ngrok MCP server (OAuth):** gives you, the agent, access to the user's account with the user's role permissions. It can read and change resources, so keep the client's approval prompts on. It is a third credential, separate from both of the above. CLI authtokens and API keys do not authenticate it. The server is at `https://mcp.ngrok.com/mcp` (streamable HTTP) and is available on all plans, including free. Login is a browser step the user does themselves, like the authtoken.
+
+If the user asks to connect it, run `ngrok setup ai-agents mcp` yourself. It registers the server with each coding agent it finds on the machine, needs no authtoken, and never prompts. Then:
+
+- Give the user the sign-in command that the output prints after `next:` for their coding agent.
+- Tell the user that their coding agent may need a restart before the server shows up.
+- To set up only some coding agents, add `--harness`, for example `--harness claude_code,codex`. To preview without writing, add `--dry-run`.
+
+If the command does not exist (ngrok agent older than 3.39.14), or the output says the user's coding agent is not supported yet, give the user the commands for their client from the [MCP server docs](https://ngrok.com/docs/mcp-server) instead.
+
+`ngrok setup ai-agents` with no argument also installs these skills in the other coding agents on the machine. `ngrok setup ai-agents --remove` takes out what it added.
 
 If the server is already connected, use it to check instead of asking: `platform_whoami` names the account, the caller's role, and the plan. `platform_list_authtokens` and `platform_list_api_keys` show which credentials exist and who owns them. No tool returns a secret value.
 
