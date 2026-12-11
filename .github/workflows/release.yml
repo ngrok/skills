@@ -3,7 +3,7 @@ name: Release
 # Publishes a dated release of the skills bundle on every skills change, with
 # skills.tar.gz and its .sha256 as assets. A client reads the tag from the
 # redirect of /releases/latest, then downloads both from /releases/download/<tag>/.
-# See "Releases" in README.md.
+# See RELEASES.md.
 #
 # This workflow commits nothing. The release and its tag are the only output.
 
