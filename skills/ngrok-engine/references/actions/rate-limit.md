@@ -23,7 +23,7 @@ Rate limit incoming traffic to your endpoint before it hits your upstream server
 
 **`enforce`**
 
-Controls whether the rate limit is actively applied at runtime. When enabled, requests exceeding the limit are blocked or throttled as configured. When disabled, the system evaluates the rate limit but does not enforce it, allowing you to test configurations, gather metrics, or return a custom response. The default value is `true`.
+Controls whether the rate limit is actively applied at runtime. When enabled, requests exceeding the limit are blocked or throttled as configured. When disabled, the system evaluates the rate limit but doesn't enforce it, allowing you to test configurations, gather metrics, or return a custom response. The default value is `true`.
 
 **`rate`**
 
@@ -31,7 +31,7 @@ The duration in which events may be limited based on the current capacity. Must 
 
 **`bucket_key`**
 
-The elements of this collection define the unique key of a request to track the rate at which the capacity is being met. Each bucket key is a CEL expression which includes all valid Traffic Policy variables and macros. Up to ten bucket keys can be specified. For multiple buckets, the action rate limits by each unique combination of buckets.
+The elements of this collection define the unique key of a request to track the rate at which the capacity is being met. Each bucket key is a CEL expression which includes all valid Traffic Policy variables and macros. You can specify up to ten bucket keys. For multiple buckets, the action rate limits by each unique combination of buckets.
 
 ## Result variables
 
@@ -46,15 +46,28 @@ Readable from `expressions` in later rules once this action has run.
 
 ```yaml
 on_http_request:
-  - actions:
+  - expressions:
+      - req.url.path.startsWith('/orders')
+    actions:
       - type: rate-limit
         config:
-          name: Only allow 30 requests per minute
+          name: orders service limit
           algorithm: sliding_window
-          capacity: 30
+          capacity: 100
           rate: 60s
           bucket_key:
-            - 'hasReqHeader(''host'') ? getReqHeader(''host'')[0] : ''unknown'''
+            - req.host
+  - expressions:
+      - req.url.path.startsWith('/payments')
+    actions:
+      - type: rate-limit
+        config:
+          name: payments service limit
+          algorithm: sliding_window
+          capacity: 20
+          rate: 60s
+          bucket_key:
+            - req.host
 ```
 
 Docs: <https://ngrok.com/docs/gateway/traffic-policy/actions/rate-limit>

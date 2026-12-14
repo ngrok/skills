@@ -907,9 +907,9 @@
         "required": true,
         "cel": false,
         "depth": 0,
-        "desc": "The name of the _OAuth_ identity provider to be used for authentication.",
+        "desc": "The name of the _OAuth_ identity provider to use for authentication.",
         "values": [],
-        "raw": "\n\tThe name of the _OAuth_ identity provider to be used for authentication.\n"
+        "raw": "\n\tThe name of the _OAuth_ identity provider to use for authentication.\n"
       },
       {
         "name": "auth_id",
@@ -967,9 +967,9 @@
         "required": false,
         "cel": false,
         "depth": 0,
-        "desc": "Defines the maximum lifetime of a session regardless of activity.",
+        "desc": "Defines the maximum lifetime of a session regardless of activity. The maximum is 30 days (`720h`).",
         "values": [],
-        "raw": "\n\tDefines the maximum lifetime of a session regardless of activity.\n"
+        "raw": "\n\tDefines the maximum lifetime of a session regardless of activity.\n\tThe maximum is 30 days (`720h`).\n"
       },
       {
         "name": "idle_session_timeout",
@@ -977,9 +977,9 @@
         "required": false,
         "cel": false,
         "depth": 0,
-        "desc": "Defines the period of inactivity after which a user's session is automatically ended, requiring re-authentication.",
+        "desc": "Defines the period of inactivity after which ngrok automatically ends a user's session, requiring re-authentication.",
         "values": [],
-        "raw": "\n\tDefines the period of inactivity after which a user's session is automatically ended, requiring re-authentication.\n"
+        "raw": "\n\tDefines the period of inactivity after which ngrok automatically ends a user's session, requiring re-authentication.\n"
       },
       {
         "name": "userinfo_refresh_interval",
@@ -987,9 +987,9 @@
         "required": false,
         "cel": false,
         "depth": 0,
-        "desc": "How often should ngrok refresh data about the authenticated user from the identity provider.",
+        "desc": "How often ngrok refreshes data about the authenticated user from the identity provider. The maximum is 30 days (`720h`).",
         "values": [],
-        "raw": "\n\tHow often should ngrok refresh data about the authenticated user from the identity provider.\n"
+        "raw": "\n\tHow often ngrok refreshes data about the authenticated user from the identity provider.\n\tThe maximum is 30 days (`720h`).\n"
       },
       {
         "name": "allow_cors_preflight",
@@ -1490,7 +1490,7 @@
         "depth": 0,
         "desc": "A name for this rate limit configuration. Must be less than `1024` characters.",
         "values": [],
-        "raw": "\n        <p>A name for this rate limit configuration. Must be less than <code>1024</code> characters.</p>\n    "
+        "raw": "\n        <p>A name for this rate limit configuration.\n        Must be less than <code>1024</code> characters.</p>\n    "
       },
       {
         "name": "enforce",
@@ -1498,9 +1498,9 @@
         "required": false,
         "cel": false,
         "depth": 0,
-        "desc": "Controls whether the rate limit is actively applied at runtime. When enabled, requests exceeding the limit are blocked or throttled as configured. When disabled, the system evaluates the rate limit but does not enforce it, allowing you to test configurations, gather metrics, or return a custom response. The default value is `true`.",
+        "desc": "Controls whether the rate limit is actively applied at runtime. When enabled, requests exceeding the limit are blocked or throttled as configured. When disabled, the system evaluates the rate limit but doesn't enforce it, allowing you to test configurations, gather metrics, or return a custom response. The default value is `true`.",
         "values": [],
-        "raw": "\n        <p>Controls whether the rate limit is actively applied at runtime. When enabled, requests exceeding the limit are blocked or throttled as configured. When disabled, the system evaluates the rate limit but does not enforce it, allowing you to test configurations, gather metrics, or return a custom response.</p>\n        <p>The default value is <code>true</code>.</p>\n    "
+        "raw": "\n        <p>Controls whether the rate limit is actively applied at runtime.\n        When enabled, requests exceeding the limit are blocked or throttled as configured.\n        When disabled, the system evaluates the rate limit but doesn't enforce it, allowing you to test configurations, gather metrics, or return a custom response.</p>\n        <p>The default value is <code>true</code>.</p>\n    "
       },
       {
         "name": "algorithm",
@@ -1532,7 +1532,7 @@
         "depth": 0,
         "desc": "The duration in which events may be limited based on the current capacity. Must be specified as a time duration that is a multiple of ten seconds (for example, `\"90s\"`, `\"10m\"`). The minimum value is `\"60s\"` and the maximum value is `\"24h\"`.",
         "values": [],
-        "raw": "\n        <p>The duration in which events may be limited based on the current capacity. Must be specified as a time duration that is a multiple of ten seconds (for example, <code>\"90s\"</code>, <code>\"10m\"</code>).</p>\n        <p>The minimum value is <code>\"60s\"</code> and the maximum value is <code>\"24h\"</code>.</p>\n    "
+        "raw": "\n        <p>The duration in which events may be limited based on the current capacity.\n        Must be specified as a time duration that is a multiple of ten seconds (for example, <code>\"90s\"</code>, <code>\"10m\"</code>).</p>\n        <p>The minimum value is <code>\"60s\"</code> and the maximum value is <code>\"24h\"</code>.</p>\n    "
       },
       {
         "name": "bucket_key",
@@ -1540,13 +1540,13 @@
         "required": true,
         "cel": false,
         "depth": 0,
-        "desc": "The elements of this collection define the unique key of a request to track the rate at which the capacity is being met. Each bucket key is a CEL expression which includes all valid Traffic Policy variables and macros. Up to ten bucket keys can be specified. For multiple buckets, the action rate limits by each unique combination of buckets.",
+        "desc": "The elements of this collection define the unique key of a request to track the rate at which the capacity is being met. Each bucket key is a CEL expression which includes all valid Traffic Policy variables and macros. You can specify up to ten bucket keys. For multiple buckets, the action rate limits by each unique combination of buckets.",
         "values": [
           "`req.host` - The Host of the request.",
           "`conn.client_ip` - The client IP address.",
           "`getReqHeader('X-Example-Header-Name')` - The value for the specified header key, if it exists."
         ],
-        "raw": "\n        <p>The elements of this collection define the unique key of a request to track the rate at which the capacity is being met.</p>\n        <p>Each bucket key is a CEL expression which includes all valid Traffic Policy [variables](/gateway/traffic-policy/variables/) and [macros](/gateway/traffic-policy/macros/).</p>\n        <ConfigEnum label=\"Sample buckets\">\n             \n             \n             \n        </ConfigEnum>\n        <p>Up to ten bucket keys can be specified. For multiple buckets, the action rate limits by each unique combination of buckets.</p>\n    "
+        "raw": "\n        <p>The elements of this collection define the unique key of a request to track the rate at which the capacity is being met.</p>\n        <p>Each bucket key is a CEL expression which includes all valid Traffic Policy [variables](/gateway/traffic-policy/variables/) and [macros](/gateway/traffic-policy/macros/).</p>\n        <ConfigEnum label=\"Sample buckets\">\n             \n             \n             \n        </ConfigEnum>\n        <p>You can specify up to ten bucket keys.\n        For multiple buckets, the action rate limits by each unique combination of buckets.</p>\n    "
       }
     ],
     "results": [
@@ -1567,7 +1567,7 @@
         "string"
       ]
     ],
-    "example": "on_http_request:\n  - actions:\n      - type: rate-limit\n        config:\n          name: Only allow 30 requests per minute\n          algorithm: sliding_window\n          capacity: 30\n          rate: 60s\n          bucket_key:\n            - 'hasReqHeader(''host'') ? getReqHeader(''host'')[0] : ''unknown'''",
+    "example": "on_http_request:\n  - expressions:\n      - req.url.path.startsWith('/orders')\n    actions:\n      - type: rate-limit\n        config:\n          name: orders service limit\n          algorithm: sliding_window\n          capacity: 100\n          rate: 60s\n          bucket_key:\n            - req.host\n  - expressions:\n      - req.url.path.startsWith('/payments')\n    actions:\n      - type: rate-limit\n        config:\n          name: payments service limit\n          algorithm: sliding_window\n          capacity: 20\n          rate: 60s\n          bucket_key:\n            - req.host",
     "doc_phases": [
       "on_http_request"
     ],
