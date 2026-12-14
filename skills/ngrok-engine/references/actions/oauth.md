@@ -12,15 +12,15 @@ Add OAuth login for your HTTP endpoints.
 
 | Field | Type | Required | Notes |
 | --- | --- | --- | --- |
-| `provider` | string | yes | The name of the _OAuth_ identity provider to be used for authentication. |
+| `provider` | string | yes | The name of the _OAuth_ identity provider to use for authentication. |
 | `auth_id` | string | no | Unique authentication identifier for this provider. Used to scope the session cookie and to target this provider in login and logout paths. See Special paths. |
 | `client_id` | string | no | Your OAuth app's client ID. Leave this empty if you want to use ngrok's managed application. Accepts CEL interpolation. |
 | `client_secret` | string | no | Your OAuth app's client secret. Leave this empty if you want to use a managed application. Accepts CEL interpolation. |
 | `scopes` | array of strings | no | A list of additional scopes to request when users authenticate with the identity provider. |
 | `authz_url_params` | map of string to string | no | A map of additional URL parameters to apply to the authorization endpoint URL. |
-| `max_session_duration` | duration | no | Defines the maximum lifetime of a session regardless of activity. |
-| `idle_session_timeout` | duration | no | Defines the period of inactivity after which a user's session is automatically ended, requiring re-authentication. |
-| `userinfo_refresh_interval` | duration | no | How often should ngrok refresh data about the authenticated user from the identity provider. |
+| `max_session_duration` | duration | no | Defines the maximum lifetime of a session regardless of activity. The maximum is 30 days (`720h`). |
+| `idle_session_timeout` | duration | no | Defines the period of inactivity after which ngrok automatically ends a user's session, requiring re-authentication. |
+| `userinfo_refresh_interval` | duration | no | How often ngrok refreshes data about the authenticated user from the identity provider. The maximum is 30 days (`720h`). |
 | `allow_cors_preflight` | boolean | no | Allow CORS preflight requests to bypass authentication checks. Enable this if the endpoint needs to be accessible via CORS. |
 | `auth_cookie_domain` | string | no | Sets the allowed domain for the auth cookie. |
 
