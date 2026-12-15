@@ -19,7 +19,7 @@ Get the user authenticated and pointed at the right surface. Every ngrok action 
 Pick from what the user is doing, then defer the how-to to that surface skill:
 `ngrok-surfaces` carries the routing table and the per-surface mechanics - read it off the user's project rather than asking. In short: a terminal means the agent CLI, an ngrok dependency in a manifest means the SDK, `*.tf` or k8s manifests mean infrastructure-as-code, and a controlplane provisioning per-tenant resources means the REST API.
 
-Check the app's framework first. In a Next.js, FastAPI, Axum, or Gin app, use ngrok's library for that framework rather than the CLI or hand-written SDK code: `@ngrok/nextjs`, `ngrok-fastapi`, `ngrok-axum`, or `ngrok-gin`. The endpoint runs inside the app's own process, so there's no `ngrok` binary to install. The library edits the app's code, so say so, and use the CLI if the user would rather not. `ngrok-surfaces` covers each library in "Framework libraries" in `ngrok-surfaces/references/sdk.md`.
+Check the app's framework first. In a Next.js, Express, FastAPI, Axum, or Gin app, use ngrok's library for that framework rather than the CLI or hand-written SDK code: `@ngrok/nextjs`, `@ngrok/express`, `ngrok-fastapi`, `ngrok-axum`, or `ngrok-gin`. The endpoint runs inside the app's own process, so there's no `ngrok` binary to install. The library edits the app's code, so say so, and use the CLI if the user would rather not. `ngrok-surfaces` covers each library in "Framework libraries" in `ngrok-surfaces/references/sdk.md`.
 
 If it is not obvious, the terminal path is the safe default for one-off tasks.
 
@@ -51,7 +51,7 @@ If the server is already connected, use it to check instead of asking: `platform
 
 - CLI: if `ngrok` is not installed, install it (`brew install ngrok`, or the platform package). Confirm with `ngrok --help`.
 - SDK: ensure the ngrok package for the language is a project dependency; see `ngrok-surfaces`.
-- Framework library: ensure the library is a project dependency (`npm install @ngrok/nextjs`, `pip install ngrok-fastapi`, `cargo add ngrok-axum`, or `go get github.com/ngrok-samples/ngrok-gin`). It brings the SDK with it.
+- Framework library: ensure the library is a project dependency (`npm install @ngrok/nextjs`, `npm install @ngrok/express`, `pip install ngrok-fastapi`, `cargo add ngrok-axum`, or `go get github.com/ngrok-samples/ngrok-gin`). It brings the SDK with it.
 - IaC: ensure the provider/operator is configured; see `ngrok-surfaces`.
 - REST API: no tool to install - confirm the key works with a read call before writing provisioning code.
 
