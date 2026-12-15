@@ -1,6 +1,6 @@
 ---
 name: ngrok-surfaces
-description: How to apply an ngrok endpoint and Traffic Policy on whichever surface the user is actually working in - the agent CLI and ngrok.yml, the ngrok SDKs (Go, JavaScript, Python, Rust), the REST API at api.ngrok.com, the Terraform provider, and the Kubernetes Operator. Routes from signals in the user's project to the right surface, then to that surface's reference file. Other ngrok skills point here once they know what to build. Not a standalone task - load when another skill references it.
+description: How to apply an ngrok endpoint and Traffic Policy on whichever surface the user is actually working in - the agent CLI and ngrok.yml, the ngrok SDKs (Go, JavaScript, Python, Rust) and the framework libraries built on them, the REST API at api.ngrok.com, the Terraform provider, and the Kubernetes Operator. Routes from signals in the user's project to the right surface, then to that surface's reference file. Other ngrok skills point here once they know what to build. Not a standalone task - load when another skill references it.
 license: MIT
 metadata:
   author: ngrok
@@ -23,7 +23,7 @@ Read it off the user's project rather than asking:
 | Signal | Surface | Reference |
 | --- | --- | --- |
 | A terminal, a port, "just give me a URL" | agent CLI / `ngrok.yml` | `references/cli.md` |
-| `package.json`, `pyproject.toml`, `go.mod`, or `Cargo.toml` with an ngrok dependency; or the endpoint should live and die with the process | SDK | `references/sdk.md` |
+| `package.json`, `pyproject.toml`, `go.mod`, or `Cargo.toml` with an ngrok dependency; or the endpoint should live and die with the process | SDK | `references/sdk.md`, or `references/frameworks.md` when the app's framework has an ngrok library |
 | A controlplane creating resources per tenant/sandbox/device at runtime | REST API | `references/api.md` |
 | `*.tf` files | Terraform | `references/terraform.md` |
 | `Chart.yaml`, `kustomization.yaml`, k8s manifests | Kubernetes Operator | `references/kubernetes-operator.md` |
