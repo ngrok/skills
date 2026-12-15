@@ -17,21 +17,21 @@ Get the user authenticated and pointed at the right surface. Every ngrok action 
 ## 1. Figure out the surface
 
 Pick from what the user is doing, then defer the how-to to that surface skill:
-`ngrok-surfaces` carries the routing table and the per-surface mechanics - read it off the user's project rather than asking. In short: a terminal means the agent CLI, an ngrok dependency in a manifest means the SDK, `*.tf` or k8s manifests mean infrastructure-as-code, and a controlplane provisioning per-tenant resources means the REST API.
+`ngrok-surfaces` carries the routing table and the per-surface mechanics - read it off the user's project rather than asking. In short: a terminal means the agent CLI, and an ngrok dependency in a manifest means the SDK. The SDK also covers apps on a framework with an ngrok library. `*.tf` or k8s manifests mean infrastructure-as-code, and a controlplane provisioning per-tenant resources means the REST API.
 
 If it is not obvious, the terminal path is the safe default for one-off tasks.
 
 ## 2. Authenticate
 
 **CLI / SDK (authtoken):**
-1. Check for an existing token: `ngrok config check`, and check the `NGROK_AUTHTOKEN` env var.
+1. Check for an existing token. The CLI reads its config file and `NGROK_AUTHTOKEN`: run `ngrok config check`. An SDK or framework library reads only `NGROK_AUTHTOKEN`: check it without printing it, with `test -n "$NGROK_AUTHTOKEN"`. `@ngrok/nextjs` also reads it from `.env.local` in the project root, so for a Next.js app check that too, with `grep -q '^NGROK_AUTHTOKEN=' .env.local`.
 2. If none is set, **have the user set it themselves - do not ask them to paste the token to you.** Give them the link and the exact command to run:
 
    > Grab your authtoken from https://dashboard.ngrok.com/get-started/your-authtoken, then run:
    > `ngrok config add-authtoken <YOUR_TOKEN>`
 
-   On a headless box, or where the token comes from a secret store, `export NGROK_AUTHTOKEN=<YOUR_TOKEN>` in their environment does the same job.
-3. Tell them to say when it is done, then re-run `ngrok config check` to confirm and carry on with the original task. Run every *other* ngrok command yourself - the authtoken is the one step that stays with the user.
+   For an SDK or framework library, on a headless box, or where the token comes from a secret store, have them set `NGROK_AUTHTOKEN=<YOUR_TOKEN>` in the app's environment instead.
+3. Tell them to say when it is done, then run the same check again to confirm and carry on with the original task. Run every *other* ngrok command yourself - the authtoken is the one step that stays with the user.
 
 **IaC and the REST API (API key):** Terraform, the operator, and `api.ngrok.com` authenticate with an ngrok API key (the operator needs an API key *and* an authtoken), not the agent authtoken. Point the user to https://dashboard.ngrok.com/api-keys and have them set it as the provider/operator credential or `NGROK_API_KEY`. See `ngrok-surfaces`.
 
@@ -56,7 +56,7 @@ If the server is already connected, use it to check instead of asking: `platform
 ## 3. Make sure the tool is present
 
 - CLI: if `ngrok` is not installed, install it (`brew install ngrok`, or the platform package). Confirm with `ngrok --help`.
-- SDK: ensure the ngrok package for the language is a project dependency; see `ngrok-surfaces`.
+- SDK: ensure the ngrok package for the language, or the framework library, is a project dependency; see `ngrok-surfaces`.
 - IaC: ensure the provider/operator is configured; see `ngrok-surfaces`.
 - REST API: no tool to install - confirm the key works with a read call before writing provisioning code.
 

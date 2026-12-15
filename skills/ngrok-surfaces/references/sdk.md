@@ -7,6 +7,9 @@ and dies with it - no separate agent process to install or supervise.
 
 Authenticate with an agent **authtoken**, normally from `NGROK_AUTHTOKEN`.
 
+If ngrok publishes a library for the app's web framework, use it instead of the code
+below. See `frameworks.md`.
+
 The Traffic Policy body is identical to every other surface: pass the same YAML as a
 string (or a file path, where the SDK supports it).
 
