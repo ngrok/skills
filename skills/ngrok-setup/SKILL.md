@@ -17,14 +17,14 @@ Get the user authenticated and pointed at the right surface. Every ngrok action 
 ## 1. Figure out the surface
 
 Pick from what the user is doing, then defer the how-to to that surface skill:
-`ngrok-surfaces` carries the routing table and the per-surface mechanics - read it off the user's project rather than asking. In short: a terminal means the agent CLI, an ngrok dependency in a manifest, or an app on a framework with an ngrok library, means the SDK, `*.tf` or k8s manifests mean infrastructure-as-code, and a controlplane provisioning per-tenant resources means the REST API.
+`ngrok-surfaces` carries the routing table and the per-surface mechanics - read it off the user's project rather than asking. In short: a terminal means the agent CLI, and an ngrok dependency in a manifest means the SDK. The SDK also covers apps on a framework with an ngrok library. `*.tf` or k8s manifests mean infrastructure-as-code, and a controlplane provisioning per-tenant resources means the REST API.
 
 If it is not obvious, the terminal path is the safe default for one-off tasks.
 
 ## 2. Authenticate
 
 **CLI / SDK (authtoken):**
-1. Check for an existing token. The CLI reads its config file and `NGROK_AUTHTOKEN`: run `ngrok config check`. An SDK or framework library reads only `NGROK_AUTHTOKEN`: check it without printing it, with `test -n "$NGROK_AUTHTOKEN"`.
+1. Check for an existing token. The CLI reads its config file and `NGROK_AUTHTOKEN`: run `ngrok config check`. An SDK or framework library reads only `NGROK_AUTHTOKEN`: check it without printing it, with `test -n "$NGROK_AUTHTOKEN"`. `@ngrok/nextjs` also reads it from `.env.local` in the project root, so for a Next.js app check that too, with `grep -q '^NGROK_AUTHTOKEN=' .env.local`.
 2. If none is set, **have the user set it themselves - do not ask them to paste the token to you.** Give them the link and the exact command to run:
 
    > Grab your authtoken from https://dashboard.ngrok.com/get-started/your-authtoken, then run:
