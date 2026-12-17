@@ -1,10 +1,10 @@
 ---
 name: troubleshoot-ngrok
-description: Diagnose and fix ngrok errors and connection problems. Looks up the ERR_NGROK code (or the error message) in ngrok's error docs, then checks the account's live state - endpoints, agents, traffic, limits - to find the specific cause. Covers offline endpoints (ERR_NGROK_3200), upstream connection failures (ERR_NGROK_8012), agent authentication and session limits, Traffic Policy errors, and TLS errors. Use when an ngrok URL returns an error, an agent won't start or stay connected, or the user pastes an ngrok error code or message. Use when the user says "ngrok says endpoint offline", "ERR_NGROK_3200", "my tunnel isn't working", "why is my ngrok URL down", or "what does this ngrok error mean".
+description: Diagnose and fix ngrok errors and connection problems. Looks up the ERR_NGROK code (or the error message) in ngrok's error docs, then checks the account's live state - endpoints, agents, traffic, limits - to find the specific cause. Also answers what is happening with the user's ngrok traffic when there is no error code, such as which requests fail, what an endpoint serves, or whether an agent is online. Covers offline endpoints (ERR_NGROK_3200), upstream connection failures (ERR_NGROK_8012), agent authentication and session limits, Traffic Policy errors, and TLS errors. Use when an ngrok URL returns an error, an agent won't start or stay connected, or the user pastes an ngrok error code or message. Use when the user says "ngrok says endpoint offline", "ERR_NGROK_3200", "my tunnel isn't working", "why is my ngrok URL down", or "what does this ngrok error mean". Use when the user says "what's happening with my traffic", "why are my requests failing", "is my endpoint up", or "show me my ngrok traffic".
 license: MIT
 metadata:
   author: ngrok
-  version: "1.1"
+  version: "1.2"
   category: troubleshooting
   surface: job
 compatibility: Works best with the ngrok MCP server connected, for error lookup and live account state. Without it, needs web access to ngrok.com/docs and the ngrok CLI.
@@ -13,6 +13,17 @@ compatibility: Works best with the ngrok MCP server connected, for error lookup 
 # Troubleshoot ngrok
 
 Diagnose a failing ngrok endpoint or agent in three steps: get the error, read its docs page, then check live state to find which cause applies.
+
+## Before you start: is the ngrok MCP server connected?
+
+The ngrok MCP server (`https://mcp.ngrok.com/mcp`) reads the user's own account: Traffic Inspector, endpoints, agents, connections, and limits. It is the only way to see what is actually happening to their traffic. Check whether its tools (such as `gw_query_traffic_inspector`) are available.
+
+If they are not, tell the user in one line that the ngrok MCP server can answer this from their account, and offer to connect it. Do not connect it without their OK.
+
+- With ngrok agent 3.39.14 or later: `NGROK_CLIENT_SOURCE=skills/troubleshoot-ngrok ngrok setup ai-agents mcp`. It registers the server with each coding agent on the machine and prints how to sign in.
+- Otherwise, or for one client by hand: https://ngrok.com/docs/mcp-server/index.md
+
+Adding the server usually means restarting the client. Until then, continue with the steps below without it.
 
 ## 1. Get the error
 
@@ -64,6 +75,8 @@ The docs page has the full fix. These notes are what the page does not say.
 - **Session limits** (for example ERR_NGROK_108). Another agent with the same account is already connected. `gw_list_agents` shows where it runs.
 
 ## By symptom (no error)
+
+- **"What's happening with my traffic?"** With the ngrok MCP server, call `gw_query_traffic_inspector` for the endpoint's recent requests (filter by host, status, or path), and `gw_list_endpoints` and `gw_list_agents` for what is online. Summarize the failures by status and error code, then go to step 2 for the top code. Without the server, offer to connect it (see [Before you start](#before-you-start-is-the-ngrok-mcp-server-connected)).
 
 - **Works on localhost, 400 or rejected through the ngrok URL.** The app or dev server rejects the ngrok `Host` header. See `expose-localhost/references/TROUBLESHOOTING.md`. For internal endpoints, `--host-header=rewrite` (see `run-mcp-gateway`).
 - **Agent exits at once on start.** A credential problem (see `ngrok-setup`) or a config file that does not parse. Run `ngrok config check`.
