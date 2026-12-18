@@ -1,6 +1,6 @@
 ---
 name: expose-localhost
-description: Expose a local service to the public internet using ngrok. Starts a tunnel, optionally adds OAuth or WAF via Traffic Policy. Handles HTTP services and raw TCP (SSH, RDP, databases). Use when asked to expose, tunnel, share, or make a local service publicly accessible, or to reach a machine that has no public IP. Also covers sharing work-in-progress with a specific person and the dev-server quirks that break a shared preview.
+description: Expose a local web app, API, or TCP service (SSH, RDP, a database) on a public ngrok URL, or reach a machine that has no public IP. Use when asked to expose, tunnel, share, or make a local service publicly accessible, to share work in progress with someone, or when a dev server breaks behind a shared URL. Can add OAuth or a WAF in front.
 license: MIT
 metadata:
   author: ngrok
