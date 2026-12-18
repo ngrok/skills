@@ -32,11 +32,6 @@ jobs:
       - name: Render the catalog
         run: python3 scripts/gen_action_catalog.py render
 
-      # The Antigravity plugin carries a copy of skills/; validate.py fails if
-      # the copy is stale.
-      - name: Copy skills into the Antigravity plugin
-        run: python3 scripts/sync_antigravity.py
-
       # Uses GITHUB_TOKEN. The repo setting "Allow GitHub Actions to create and
       # approve pull requests" must stay on for this step to work.
       - name: Open a PR if anything changed

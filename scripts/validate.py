@@ -123,9 +123,7 @@ def check_references() -> None:
 
 
 def check_manifests() -> None:
-    # Google Antigravity's plugin lives in antigravity/, because the loader warns
-    # on the Claude Code .mcp.json at the repo root (and --strict fails on it).
-    manifests = sorted(ROOT.glob(".*-plugin/*.json")) + sorted(ROOT.glob("antigravity/.*-plugin/*.json"))
+    manifests = sorted(ROOT.glob(".*-plugin/*.json"))
     if not manifests:
         fail(ROOT, "no plugin manifests found")
     for f in manifests:
@@ -164,30 +162,28 @@ def check_antigravity(f: Path, data: dict) -> None:
     if len(data.get("suggestedPrompts", [])) > 3:
         fail(f, "suggestedPrompts allows at most 3 prompts")
     plugin_root = f.parent.parent
+    # Antigravity's loader warns that a root .mcp.json is never loaded, and
+    # --strict fails on that, so Claude Code and Codex read theirs from
+    # .claude-plugin/mcp.json instead.
+    if (plugin_root / ".mcp.json").exists():
+        fail(plugin_root / ".mcp.json", "move to .claude-plugin/mcp.json: Antigravity's strict validation fails on a root .mcp.json")
     logo = data.get("logo", "")
     if logo.startswith(("/", "http:", "https:")) or ".." in Path(logo).parts:
         fail(f, f"logo {logo!r} must be a relative path inside the plugin")
     elif logo and not (plugin_root / logo).is_file():
         fail(f, f"logo {logo!r} does not exist")
-    if plugin_root != ROOT:
-        sys.path.insert(0, str(ROOT / "scripts"))
-        import sync_antigravity
-
-        for path in sync_antigravity.diff():
-            fail(sync_antigravity.DST / path if (sync_antigravity.DST / path).exists() else f,
-                 f"antigravity/skills/{path} is out of date with skills/; run scripts/sync_antigravity.py")
     path = plugin_root / "mcp_config.json"
     if not path.is_file():
         fail(f, f"{path.relative_to(ROOT)} does not exist")
     else:
         servers = json.loads(path.read_text()).get("mcpServers", {})
-        claude = json.loads((ROOT / ".mcp.json").read_text()).get("mcpServers", {})
+        claude = json.loads((ROOT / ".claude-plugin" / "mcp.json").read_text()).get("mcpServers", {})
         for name, cfg in servers.items():
             # Antigravity reads remote servers only from serverUrl; url/httpUrl are ignored.
             if "serverUrl" not in cfg or {"url", "httpUrl"} & cfg.keys():
                 fail(path, f"server {name!r} must use serverUrl (not url or httpUrl)")
             elif name in claude and cfg["serverUrl"] != claude[name].get("url"):
-                fail(path, f"server {name!r} URL differs from .mcp.json")
+                fail(path, f"server {name!r} URL differs from .claude-plugin/mcp.json")
 
 
 YAML_BLOCK = re.compile(r"^```ya?ml\n(.*?)^```", re.M | re.S)

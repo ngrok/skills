@@ -8,5 +8,6 @@
   "license": "MIT",
   "repository": "https://github.com/ngrok/skills",
   "homepage": "https://github.com/ngrok/skills",
-  "privacyPolicyUrl": "https://ngrok.com/privacy"
+  "privacyPolicyUrl": "https://ngrok.com/privacy",
+  "mcpServers": "./.claude-plugin/mcp.json"
 }

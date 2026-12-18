@@ -49,7 +49,7 @@ Restart, then install **ngrok** from the Plugins Directory.
 <summary><strong>Google Antigravity</strong> (plugin)</summary>
 
 ```bash
-agy plugin install https://github.com/ngrok/skills/tree/main/antigravity
+agy plugin install https://github.com/ngrok/skills
 ```
 
 Installs the skills and the ngrok MCP server. Antigravity signs you in to the MCP server with OAuth the first time it connects.
