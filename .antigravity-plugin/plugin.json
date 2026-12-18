@@ -1,0 +1,35 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "ngrok",
+  "displayName": "ngrok",
+  "version": "1.0.0",
+  "description": "Expose local services, secure endpoints with auth and Traffic Policy, receive webhooks, and debug ngrok errors with ngrok's official Agent Skills. Includes ngrok's remote MCP server for checking and managing endpoints, agents, and traffic in your ngrok account.",
+  "logo": "assets/antigravity-logo.png",
+  "suggestedPrompts": [
+    "Expose my app on port 3000 to the internet",
+    "Require Google login on my ngrok URL",
+    "Test Stripe webhooks locally"
+  ],
+  "category": "Developer Tools",
+  "keywords": [
+    "ngrok",
+    "connectivity",
+    "gateway",
+    "networking",
+    "localhost",
+    "webhooks",
+    "traffic-policy",
+    "mcp",
+    "agent-skills"
+  ],
+  "author": {
+    "name": "ngrok",
+    "url": "https://ngrok.com"
+  },
+  "homepage": "https://ngrok.com/mcp",
+  "repository": "https://github.com/ngrok/skills",
+  "license": "MIT",
+  "skills": [
+    "./skills"
+  ]
+}

@@ -132,14 +132,58 @@ def check_manifests() -> None:
         except json.JSONDecodeError as e:
             fail(f, f"invalid JSON: {e}")
             continue
-        for key in ("repository", "homepage"):
-            if key in data and data[key] != REPO_URL:
-                fail(f, f"{key} is {data[key]!r}, expected {REPO_URL!r}")
+        if "repository" in data and data["repository"] != REPO_URL:
+            fail(f, f"repository is {data['repository']!r}, expected {REPO_URL!r}")
+        # homepage may point at an ngrok.com page, but a GitHub homepage must be this repo.
+        home = data.get("homepage", "")
+        if home.startswith("https://github.com/") and home != REPO_URL:
+            fail(f, f"homepage is {home!r}, expected {REPO_URL!r} or an ngrok.com page")
+        if f.parent.name == ".antigravity-plugin" and f.name == "plugin.json":
+            check_antigravity(f, data)
         if f.name == "marketplace.json":
             plugin = json.loads((f.parent / "plugin.json").read_text())
             listed = [p.get("name") for p in data.get("plugins", [])]
             if plugin.get("name") not in listed:
                 fail(f, f"does not list plugin {plugin.get('name')!r} from plugin.json")
+
+
+SEMVER = re.compile(r"^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?$")
+
+
+def check_antigravity(f: Path, data: dict) -> None:
+    """Google Antigravity Marketplace requirements that `agy plugin validate` also checks."""
+    for key in ("name", "displayName", "version", "description", "author", "logo", "suggestedPrompts"):
+        if not data.get(key):
+            fail(f, f"missing {key!r}, which the Antigravity Marketplace requires")
+    if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", data.get("name", "")):
+        fail(f, "name must be lowercase kebab-case")
+    if data.get("version") and not SEMVER.match(data["version"]):
+        fail(f, f"version {data['version']!r} is not semver")
+    if len(data.get("suggestedPrompts", [])) > 3:
+        fail(f, "suggestedPrompts allows at most 3 prompts")
+    plugin_root = f.parent.parent
+    # Antigravity's loader warns that a root .mcp.json is never loaded, and
+    # --strict fails on that, so Claude Code and Codex read theirs from
+    # .claude-plugin/mcp.json instead.
+    if (plugin_root / ".mcp.json").exists():
+        fail(plugin_root / ".mcp.json", "move to .claude-plugin/mcp.json: Antigravity's strict validation fails on a root .mcp.json")
+    logo = data.get("logo", "")
+    if logo.startswith(("/", "http:", "https:")) or ".." in Path(logo).parts:
+        fail(f, f"logo {logo!r} must be a relative path inside the plugin")
+    elif logo and not (plugin_root / logo).is_file():
+        fail(f, f"logo {logo!r} does not exist")
+    path = plugin_root / "mcp_config.json"
+    if not path.is_file():
+        fail(f, f"{path.relative_to(ROOT)} does not exist")
+    else:
+        servers = json.loads(path.read_text()).get("mcpServers", {})
+        claude = json.loads((ROOT / ".claude-plugin" / "mcp.json").read_text()).get("mcpServers", {})
+        for name, cfg in servers.items():
+            # Antigravity reads remote servers only from serverUrl; url/httpUrl are ignored.
+            if "serverUrl" not in cfg or {"url", "httpUrl"} & cfg.keys():
+                fail(path, f"server {name!r} must use serverUrl (not url or httpUrl)")
+            elif name in claude and cfg["serverUrl"] != claude[name].get("url"):
+                fail(path, f"server {name!r} URL differs from .claude-plugin/mcp.json")
 
 
 YAML_BLOCK = re.compile(r"^```ya?ml\n(.*?)^```", re.M | re.S)
