@@ -123,7 +123,9 @@ def check_references() -> None:
 
 
 def check_manifests() -> None:
-    manifests = sorted(ROOT.glob(".*-plugin/*.json"))
+    # Google Antigravity's plugin lives in antigravity/, because the loader warns
+    # on the Claude Code .mcp.json at the repo root (and --strict fails on it).
+    manifests = sorted(ROOT.glob(".*-plugin/*.json")) + sorted(ROOT.glob("antigravity/.*-plugin/*.json"))
     if not manifests:
         fail(ROOT, "no plugin manifests found")
     for f in manifests:
@@ -161,17 +163,19 @@ def check_antigravity(f: Path, data: dict) -> None:
         fail(f, f"version {data['version']!r} is not semver")
     if len(data.get("suggestedPrompts", [])) > 3:
         fail(f, "suggestedPrompts allows at most 3 prompts")
+    plugin_root = f.parent.parent
     logo = data.get("logo", "")
     if logo.startswith(("/", "http:", "https:")) or ".." in Path(logo).parts:
         fail(f, f"logo {logo!r} must be a relative path inside the plugin")
-    elif logo and not (ROOT / logo).is_file():
+    elif logo and not (plugin_root / logo).is_file():
         fail(f, f"logo {logo!r} does not exist")
-    mcp = data.get("mcpServers")
-    if isinstance(mcp, str):
-        path = ROOT / mcp
-        if not path.is_file():
-            fail(f, f"mcpServers file {mcp!r} does not exist")
-            return
+    skills = plugin_root / "skills"
+    if plugin_root != ROOT and not (skills.is_symlink() and skills.resolve() == SKILLS):
+        fail(f, f"{skills.relative_to(ROOT)} must be a symlink to ../skills")
+    path = plugin_root / "mcp_config.json"
+    if not path.is_file():
+        fail(f, f"{path.relative_to(ROOT)} does not exist")
+    else:
         servers = json.loads(path.read_text()).get("mcpServers", {})
         claude = json.loads((ROOT / ".mcp.json").read_text()).get("mcpServers", {})
         for name, cfg in servers.items():

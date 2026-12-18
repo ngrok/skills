@@ -4,7 +4,7 @@
   "displayName": "ngrok",
   "version": "1.0.0",
   "description": "Expose local services, secure endpoints with auth and Traffic Policy, receive webhooks, and debug ngrok errors with ngrok's official Agent Skills. Includes ngrok's remote MCP server for checking and managing endpoints, agents, and traffic in your ngrok account.",
-  "logo": "assets/antigravity-logo.png",
+  "logo": "assets/logo.png",
   "suggestedPrompts": [
     "Expose my app on port 3000 to the internet",
     "Require Google login on my ngrok URL",
@@ -29,6 +29,7 @@
   "homepage": "https://ngrok.com/mcp",
   "repository": "https://github.com/ngrok/skills",
   "license": "MIT",
-  "skills": ["./skills"],
-  "mcpServers": "./mcp_config.json"
+  "skills": [
+    "./skills"
+  ]
 }
