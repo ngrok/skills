@@ -1,6 +1,6 @@
 ---
 name: provision-sandbox-access
-description: Give every sandbox, container, device, or tenant its own isolated ngrok endpoint, provisioned programmatically at runtime from a controlplane. Covers the per-workload resource set - service user, reserved address or domain, ACL-scoped authtoken, cloud endpoint forwarding to a private internal endpoint - plus the agent config that runs inside the workload, and teardown. Use when the user is building a platform that spins up isolated environments.
+description: Give each sandbox, container, device, or tenant its own isolated ngrok endpoint, created and torn down at runtime from your control plane. Covers the per-workload service user, reserved domain or address, scoped authtoken, and cloud endpoint forwarding to an internal one, plus the agent config inside each workload. Use when the user is building a platform that spins up isolated environments, or says "each sandbox needs its own SSH access" or "one endpoint per customer".
 license: MIT
 metadata:
   author: ngrok

@@ -1,6 +1,6 @@
 ---
 name: ngrok-engine
-description: Reference for ngrok's traffic model - what an endpoint is and what happens to traffic at the edge. Covers endpoint types (agent, cloud, internal), bindings and protocols (HTTP, TLS, TCP), and Traffic Policy - the YAML rule language of phases, CEL expressions, and actions, with a generated catalog of all 26 actions. Other ngrok skills point here to decide what to build, then to ngrok-surfaces to apply it. Not a standalone task - load when another skill references it.
+description: Reference for ngrok's traffic model - endpoint types, bindings, protocols, and Traffic Policy rules and actions. Loaded by other ngrok skills, not on its own. Covers agent, cloud, and internal endpoints; HTTP, TLS, and TCP; and Traffic Policy phases, CEL expressions, and a generated catalog of all 26 actions. Other ngrok skills point here to decide what to build, then to ngrok-surfaces to apply it.
 license: MIT
 metadata:
   author: ngrok

@@ -1,6 +1,6 @@
 ---
 name: ngrok-surfaces
-description: How to apply an ngrok endpoint and Traffic Policy on whichever surface the user is actually working in - the agent CLI and ngrok.yml, the ngrok SDKs (Go, JavaScript, Python, Rust) and the framework libraries built on them, the REST API at api.ngrok.com, the Terraform provider, and the Kubernetes Operator. Routes from signals in the user's project to the right surface, then to that surface's reference file. Other ngrok skills point here once they know what to build. Not a standalone task - load when another skill references it.
+description: Reference for applying an ngrok endpoint and Traffic Policy in the CLI, an SDK, the REST API, Terraform, or Kubernetes. Loaded by other ngrok skills, not on its own. Routes from signals in the user's project to the right surface - the agent CLI and ngrok.yml, the Go, JavaScript, Python, and Rust SDKs and the framework libraries built on them, api.ngrok.com, the Terraform provider, or the Kubernetes Operator - then to that surface's reference file.
 license: MIT
 metadata:
   author: ngrok
