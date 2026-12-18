@@ -14,6 +14,7 @@ The library changes the app's code. Tell the user before you add it.
 | FastAPI | `fastapi` in `pyproject.toml` or `requirements.txt` | `pip install ngrok-fastapi` | `ngrok_fastapi.attach(app, ngrok_fastapi.Config(port=8000))` after `app = FastAPI()` | Still served |
 | Axum | `axum` in `Cargo.toml` | `cargo add ngrok-axum` | `ngrok_axum::serve(app, ngrok_axum::Config::default()).await?` in place of `axum::serve` | Gone |
 | Gin | `github.com/gin-gonic/gin` in `go.mod` | `go get github.com/ngrok-samples/ngrok-gin` | `ngrokgin.Serve(ctx, router, ngrokgin.Config{})` in place of `router.Run()` | Gone |
+| Spring Boot | `spring-boot` in `pom.xml` | Add `com.ngrok:ngrok-spring` to `pom.xml`, plus the `os-maven-plugin` build extension | Nothing: it starts with the app's embedded server | Still served |
 
 "Gone" means the library replaces the app's listener: the app answers only on its ngrok
 URL, not on `localhost`. Tell the user before you make that change.
@@ -26,6 +27,13 @@ port. Use `forward()` unless the user doesn't need `localhost`. If the app reads
 `req.protocol`, `req.ip`, or `req.hostname`, or sets `trust proxy`, pass
 `forwardedHeaders: true`. Without it, a visitor can spoof those values through
 `X-Forwarded-*` headers. The README has the matching `trust proxy` value for each mode.
+
+`ngrok-spring` needs no code. It forwards to the port Spring's embedded server binds
+(`server.port`), and reads `ngrok.domain` and `ngrok.traffic-policy` from
+`application.yml` or `application.properties`. `ngrok.enabled=false` turns it off, for
+example in production. Without the `os-maven-plugin` extension, Maven can't resolve the
+SDK's native library. It has no pooling or binding settings, so use the CLI when the
+user needs either.
 
 Each library reads the authtoken from `NGROK_AUTHTOKEN`. `@ngrok/nextjs` also reads it
 from `.env.local` in the project root. Without a reserved domain, each one uses the
@@ -41,5 +49,6 @@ before you write the config:
 - FastAPI: <https://github.com/ngrok-samples/ngrok-fastapi>
 - Axum: <https://github.com/ngrok-samples/ngrok-axum>
 - Gin: <https://github.com/ngrok-samples/ngrok-gin>
+- Spring Boot: <https://github.com/ngrok-samples/ngrok-spring>
 
 For any other framework, use the SDK for the app's language. See `sdk.md`.
