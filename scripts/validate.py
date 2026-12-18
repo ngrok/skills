@@ -169,9 +169,13 @@ def check_antigravity(f: Path, data: dict) -> None:
         fail(f, f"logo {logo!r} must be a relative path inside the plugin")
     elif logo and not (plugin_root / logo).is_file():
         fail(f, f"logo {logo!r} does not exist")
-    skills = plugin_root / "skills"
-    if plugin_root != ROOT and not (skills.is_symlink() and skills.resolve() == SKILLS):
-        fail(f, f"{skills.relative_to(ROOT)} must be a symlink to ../skills")
+    if plugin_root != ROOT:
+        sys.path.insert(0, str(ROOT / "scripts"))
+        import sync_antigravity
+
+        for path in sync_antigravity.diff():
+            fail(sync_antigravity.DST / path if (sync_antigravity.DST / path).exists() else f,
+                 f"antigravity/skills/{path} is out of date with skills/; run scripts/sync_antigravity.py")
     path = plugin_root / "mcp_config.json"
     if not path.is_file():
         fail(f, f"{path.relative_to(ROOT)} does not exist")
