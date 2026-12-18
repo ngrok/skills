@@ -23,7 +23,7 @@ Read it off the user's project rather than asking:
 | Signal | Surface | Reference |
 | --- | --- | --- |
 | A terminal, a port, "just give me a URL" | agent CLI / `ngrok.yml` | `references/cli.md` |
-| `package.json`, `pyproject.toml`, `go.mod`, or `Cargo.toml` with an ngrok dependency; or the endpoint should live and die with the process | SDK | `references/sdk.md`, or `references/frameworks.md` when the app's framework has an ngrok library |
+| `package.json`, `pyproject.toml`, `go.mod`, `Cargo.toml`, or `pom.xml` with an ngrok dependency; or the endpoint should live and die with the process | SDK | `references/sdk.md`, or `references/frameworks.md` when the app's framework has an ngrok library |
 | A controlplane creating resources per tenant/sandbox/device at runtime | REST API | `references/api.md` |
 | `*.tf` files | Terraform | `references/terraform.md` |
 | `Chart.yaml`, `kustomization.yaml`, k8s manifests | Kubernetes Operator | `references/kubernetes-operator.md` |
