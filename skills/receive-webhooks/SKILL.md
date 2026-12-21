@@ -18,9 +18,9 @@ Receive an inbound webhook, verify the provider's signature at ngrok's edge, and
 
 Auth is required (`ngrok-setup`). This job uses a Traffic Policy - pull the `verify-webhook` and `forward-internal` mechanics, and the endpoint choice, from `ngrok-engine`.
 
-## Core pattern (every case)
+## Core pattern (supported providers)
 
-Two actions in sequence:
+When the provider is in the `verify-webhook` provider list, use two actions in sequence:
 
 1. `verify-webhook` - validate the signature (fails closed with 403 unless `enforce: false`).
 2. deliver - to a local port for testing, or `forward-internal` to a private receiver for production.
@@ -37,6 +37,29 @@ on_http_request:
 ```
 
 Provider list, per-provider secret setup, replay protection, and endpoint-verification challenges: `references/providers.md`.
+
+## If the provider isn't supported
+
+Check the provider list first. Many providers don't sign the body. They send a fixed shared secret in a header (for example `X-Webhook-Secret`), or they only let you set a URL. `verify-webhook` can't check those. This is a normal case for this skill, not a failure: check the secret at the edge with an expression and `deny` instead.
+
+1. Store the shared secret in a Vault, the same way as a signing secret. If the provider has no secret at all, generate a long random token and put it in the Vault.
+2. Deny any request without the right secret, then deliver as usual:
+
+```yaml
+on_http_request:
+  - expressions:
+      - "!('x-webhook-secret' in req.headers) || req.headers['x-webhook-secret'][0] != secrets.get('webhooks', 'provider-shared-secret')"
+    actions:
+      - type: deny
+        config: { status_code: 403 }
+  - actions:
+      - type: forward-internal
+        config: { url: https://orders.internal }
+```
+
+Header names in `req.headers` are lowercase. If the provider can't send a custom header, put the token in the URL path instead. That variant, and how to test both, are in `references/providers.md` ("Providers verify-webhook doesn't support").
+
+Keep it to one deny rule plus delivery. Add rate limits, rewrites or custom responses only when the user asks for them, and change one thing per restart.
 
 ## Choose the shape
 
@@ -63,7 +86,7 @@ Give the user the public URL to paste into the provider's webhook settings.
 
 ## Notes for agents
 
-- Don't tell the user to write signature-verification code - the whole point is that `verify-webhook` replaces it.
+- Don't tell the user to write signature-verification code - the whole point is that `verify-webhook` replaces it. For an unsupported provider, the edge secret check replaces the app's check the same way.
 - Never hardcode the signing secret; use a Vault or env var.
 - Do not ask the user to paste the signing secret into the chat, and do not accept one offered that way. Have them put it in a Vault themselves, or in an env var, and reference it from the policy. When `ngrok-surfaces` ("Account resources") picks the ngrok MCP server, create the vault with `gw_create_vault` and the secret with `gw_create_secret`. The secret tool gives the user a dashboard form for the value, so no API key is needed. Otherwise use the dashboard or `ngrok api secrets create`. A `whsec_...` in a transcript is a leaked secret.
 - Nothing that rewrites the body may run before `verify-webhook`, or the signature check breaks.
