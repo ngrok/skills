@@ -71,7 +71,7 @@ The docs page has the full fix. These notes are what the page does not say.
 
 - **ERR_NGROK_3200 (endpoint offline).** Nothing is serving the URL that was visited. Check two things: is an agent connected, and does it serve *exactly* this URL? A different subdomain or a typo gives the same error. When a *visitor* reports 3200, the owner's agent has usually stopped. There may be nothing for the visitor to fix.
 - **ERR_NGROK_8012 (upstream connection failed).** ngrok works; the local service does not answer. Confirm the service runs on exactly the port and scheme the agent forwards to (`http` vs `https`, `localhost` vs `127.0.0.1` vs a container address).
-- **Authentication errors** (for example ERR_NGROK_4018). Missing or invalid credential. Check which credential is in play first: the agent uses an authtoken, the API and IaC use an API key. Hand off to `ngrok-setup`.
+- **Authentication errors** (for example ERR_NGROK_4018). Missing or invalid credential. Check which credential is in play first: an access token (`ngrok_pat_`) works with the agent, the API, and IaC, an authtoken only with the agent, and an API key only with the API and IaC. If an access token is missing a scope, the error is ERR_NGROK_29001 (API) or ERR_NGROK_15014 (agent, needs `tunnel:start`). Hand off to `ngrok-setup`.
 - **Session limits** (for example ERR_NGROK_108). Another agent with the same account is already connected. `gw_list_agents` shows where it runs.
 
 ## By symptom (no error)

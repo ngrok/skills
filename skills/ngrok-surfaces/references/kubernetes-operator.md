@@ -5,8 +5,13 @@ Source of truth: <https://ngrok.com/docs/gateway/k8s/>
 Exposes ngrok through Kubernetes-native resources. You can use standard Gateway API
 objects or ngrok's CRDs.
 
-Authenticate the operator with an ngrok **API key and an agent authtoken** - it needs
-both.
+Authenticate the operator with one ngrok **access token**, set as the Helm value
+`ngrok.credentials.accessToken`. To add the scopes it needs, choose **Quick select**,
+then **Kubernetes Operator**, when you create the token in the dashboard.
+
+This needs Helm chart 0.25 or later. Older charts take an API key and an agent
+authtoken instead (`credentials.apiKey` and `credentials.authtoken`), and need both.
+Check the installed chart version with `helm list` before you change credentials.
 
 **TCP and TLS.** The operator exposes a Service of type `LoadBalancer` with
 `loadBalancerClass: ngrok` as a TCP endpoint, and reserves the TCP address for it.

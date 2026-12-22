@@ -44,33 +44,37 @@ A single setup often uses two: the API or Terraform provisions the public cloud 
 
 ## Auth differs by surface
 
-- **CLI and SDK** use an **agent authtoken** (`NGROK_AUTHTOKEN`). It starts agent sessions and nothing else.
-- **REST API, Terraform, and the Operator** use an **API key**. It administers the account. The Operator needs both.
-- **The ngrok MCP server** uses OAuth and acts as the user, with the user's role. It can create account resources without an API key. See the next section.
+One **access token** (starts with `ngrok_pat_`) works on every surface, within the scopes it was given. Use one for anything new:
 
-These are not interchangeable and have very different blast radii. If a call fails with an auth error, check which credential is in play before rotating anything. See `ngrok-setup`.
+- **CLI and SDK** read it from `NGROK_AUTHTOKEN`. It needs the `tunnel:start` scope. An agent authtoken also works here, and only here.
+- **REST API, `ngrok api`, and Terraform** read it as the API key (`NGROK_API_KEY`). It needs the scopes for the resources involved. An API key also works here, and administers the whole account.
+- **The Kubernetes Operator** takes one access token, from Helm chart 0.25. See `references/kubernetes-operator.md`.
+- **The ngrok MCP server** uses OAuth and acts as the user, with the user's role. A client without OAuth can send an access token instead. The server can create account resources without a separate token. See the next section.
 
-## Account resources: the MCP server or an API key
+If a call fails with an auth error, check which credential is in play, and whether an access token is missing a scope, before rotating anything. See `ngrok-setup`.
 
-Some jobs create account resources that live outside the workload: a reserved domain, a vault and its secrets, a cloud endpoint. You need the ngrok MCP server or an API key to create them. Use the first option that applies:
+## Account resources: the MCP server or an access token
+
+Some jobs create account resources that live outside the workload: a reserved domain, a vault and its secrets, a cloud endpoint. You need the ngrok MCP server or an access token to create them. Use the first option that applies:
 
 1. **The user manages ngrok as code** (`*.tf` files, Operator manifests). Add the resource there, so the setup stays reproducible. Use the MCP server only to check state.
-2. **The ngrok MCP server is connected** (you can call its tools, such as `platform_whoami`). Create the resource with the MCP server, and do not ask the user for an API key. Call `platform_whoami` first. It names the user's role and plan. The server refuses a write when the role cannot make the change or the plan does not include the feature, so tell the user that before you try.
-3. **The MCP server is not connected.** Use `ngrok api` with an API key that the user sets (see `ngrok-setup`), or the dashboard. Tell the user once that the ngrok MCP server removes the need for an API key here, then continue.
+2. **The ngrok MCP server is connected** (you can call its tools, such as `platform_whoami`). Create the resource with the MCP server, and do not ask the user for a token. Call `platform_whoami` first. It names the user's role and plan. The server refuses a write when the role cannot make the change or the plan does not include the feature, so tell the user that before you try.
+3. **The MCP server is not connected.** Use `ngrok api` with an access token that the user sets (see `ngrok-setup`), or the dashboard. An API key that is already set works too. Tell the user once that the ngrok MCP server removes the need for a token here, then continue.
 
-| Resource | MCP server tool | CLI with an API key |
-| --- | --- | --- |
-| Reserved domain | `gw_reserve_domain` | `ngrok api reserved-domains create` |
-| Vault | `gw_create_vault` | `ngrok api vaults create` |
-| Secret | `gw_create_secret` | `ngrok api secrets create` |
-| Cloud endpoint | `gw_create_cloud_endpoint`, then `gw_update_cloud_endpoint` to change it | `ngrok api endpoints create` |
+| Resource | MCP server tool | CLI with an access token | Scope to create it |
+| --- | --- | --- | --- |
+| Reserved domain | `gw_reserve_domain` | `ngrok api reserved-domains create` | `domains:write` |
+| Reserved TCP address | `gw_reserve_tcp_address` | `ngrok api reserved-addrs create` | `tcp-addrs:write` |
+| Vault | `gw_create_vault` | `ngrok api vaults create` | `vaults:write` |
+| Secret | `gw_create_secret` | `ngrok api secrets create` | `vaults:write` |
+| Cloud endpoint | `gw_create_cloud_endpoint`, then `gw_update_cloud_endpoint` to change it | `ngrok api endpoints create` | `endpoints:write` |
 
 When you use the MCP server:
 
 - `gw_create_secret` never takes the value. It returns a dashboard link where the user types the value, with status `awaiting_user_action`. The secret does not exist until the user saves the form. Call the tool again with the same arguments and the `started_at` from the result. Create a policy that reads the secret only after the status is `complete`.
 - Before you create a cloud endpoint, run its policy through `gw_validate_traffic_policy` with `endpoint_type` set to `cloud`. Keep the policy in a file in the user's project, and give the user the IDs of what you created. Then the user can recreate or remove the setup without you.
 
-This order is for setup that you do for the user. Code that creates resources at run time, such as a controlplane (see `provision-sandbox-access`), always uses an API key.
+This order is for setup that you do for the user. Code that creates resources at run time, such as a controlplane (see `provision-sandbox-access`), always calls the API with its own credential, not the MCP server.
 
 ## Attribution
 

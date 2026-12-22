@@ -7,7 +7,7 @@ metadata:
   version: "1.0"
   category: connectivity
   surface: job
-compatibility: Requires a locally running MCP server, the ngrok CLI authenticated with an agent authtoken, and either the ngrok MCP server or an ngrok API key to create the cloud endpoint and Vault secrets.
+compatibility: Requires a locally running MCP server, the ngrok CLI authenticated with an access token or authtoken, and either the ngrok MCP server or an ngrok access token to create the cloud endpoint and Vault secrets.
 ---
 
 # Run an MCP gateway
@@ -53,7 +53,7 @@ Cloud endpoint (not agent) is required here: providers connect on their own sche
    NGROK_CLIENT_SOURCE=skills/run-mcp-gateway ngrok api secrets create --name "claude-key" --value "$(openssl rand -hex 32)" --vault-id "$VAULT_ID"
    ```
 
-   When `ngrok-surfaces` ("Account resources") picks the ngrok MCP server, use `gw_create_vault` and `gw_create_secret` instead, and do not ask for an API key. `gw_create_secret` sends the user to a dashboard form to type the value. Have the user make each token on their machine with `openssl rand -hex 32`, paste it into that form, and keep it for the provider's settings in step 5. Never ask for the token in the chat.
+   When `ngrok-surfaces` ("Account resources") picks the ngrok MCP server, use `gw_create_vault` and `gw_create_secret` instead, and do not ask for an ngrok token. `gw_create_secret` sends the user to a dashboard form to type the value. Have the user make each token on their machine with `openssl rand -hex 32`, paste it into that form, and keep it for the provider's settings in step 5. Never ask for the token in the chat.
 
 4. **Create a cloud endpoint with the policy** (`references/traffic-policy.yaml`). Its shape is security-critical, so use it as-is rather than re-deriving it: one rule per provider that matches that provider's bearer token, tags the caller, and `forward-internal`s - which is terminating - followed by an unconditional catch-all that returns 401. Anything without a valid token matches no provider rule and falls through to the 401.
 
