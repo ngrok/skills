@@ -95,7 +95,7 @@ config right; a service hides its errors in the system log.
 
 ## Driving the API from the CLI
 
-Use this path when the ngrok MCP server is not connected. If it is connected, create these resources with its tools and do not ask for an API key. See "Account resources" in `../SKILL.md`.
+Use this path when the ngrok MCP server is not connected. If it is connected, create these resources with its tools and do not ask for a token. See "Account resources" in `../SKILL.md`.
 
 `ngrok api ..` covers resources that outlive the agent, and takes a policy as a file
 instead of an escaped JSON string:
@@ -112,8 +112,13 @@ NGROK_CLIENT_SOURCE=skills/{SKILL} ngrok api vaults create --name "webhooks"
 NGROK_CLIENT_SOURCE=skills/{SKILL} ngrok api secrets create --name "stripe-signing-secret" --value "whsec_.." --vault-id "$VAULT_ID"
 ```
 
-Note the credential switch: `ngrok api` needs an **API key**, not the agent
-authtoken. See `api.md`.
+`ngrok api` reads its credential from `--api-key` or `NGROK_API_KEY`, not from
+`NGROK_AUTHTOKEN`. Use an **access token** with the scopes for the resource, or an
+existing API key. An agent authtoken does not work. See `api.md`.
+
+Scopes to create each resource: `endpoints:write` for cloud endpoints, `domains:write`
+for `reserved-domains`, `tcp-addrs:write` for `reserved-addrs`, and `vaults:write` for
+vaults and secrets.
 
 ## Notes for agents
 

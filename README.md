@@ -98,7 +98,7 @@ Two skills are reference material rather than tasks. The skills above load them 
 - Send email invitations to join your ngrok account
 - Send feedback about the tools to ngrok
 
-The tools cannot make payments. To keep the agent read-only, connect with an access token that has only read scopes. For every tool and the scope it needs, see [Tools and scopes](https://ngrok.com/docs/mcp-server/tools).
+The server can create, change, and delete resources, but it cannot make payments. To limit it to reading, connect with an access token that has only read scopes. For every tool and the scope it needs, see [Tools and scopes](https://ngrok.com/docs/mcp-server/tools).
 
 ## Usage
 
