@@ -16,12 +16,14 @@ Get the user authenticated and pointed at the right surface. Every ngrok action 
 
 | Credential | Works with | Limited by |
 | --- | --- | --- |
-| **Access token** (starts with `ngrok_pat_`) | Agent CLI, SDKs, REST API, `ngrok api`, IaC, ngrok MCP server | The scopes the user picks, and the owner's role |
+| **Access token** (starts with `ngrok_pat_`) | Agent CLI, SDKs, REST API, `ngrok api`, IaC, ngrok MCP server | The scopes the user picks, the owner's role, and optional ACLs |
 | Authtoken | Agent CLI and SDKs | Optional ACLs |
 | API key | REST API, `ngrok api`, IaC | Nothing: it administers the account |
 | OAuth login | ngrok MCP server | The user's role |
 
 Use an access token for anything new. Authtokens and API keys that are already set up keep working, so do not ask the user to replace them.
+
+Scopes and ACLs limit different things. Scopes limit API and MCP calls, and whether the token can start an agent at all. ACLs limit what that agent can do: `bind:` rules limit which endpoints it can start, and `traffic_policy:deny` stops it from setting a Traffic Policy. For a token that only runs one agent, give it the `tunnel:start` scope alone and a `bind:` rule. A token that also has `endpoints:write` can get around its ACL through the API. ACLs depend on the plan: ERR_NGROK_620 means the plan does not include them.
 
 ## 1. Figure out the surface
 
@@ -42,7 +44,7 @@ If it is not obvious, the terminal path is the safe default for one-off tasks.
    For an SDK or framework library, on a headless box, or where the token comes from a secret store, have them set `NGROK_AUTHTOKEN=<YOUR_TOKEN>` in the app's environment instead.
 3. Tell them to say when it is done, then run the same check again to confirm and carry on with the original task. Run every *other* ngrok command yourself - the token is the one step that stays with the user.
 
-**IaC and the REST API:** an access token goes wherever an API key goes, including `NGROK_API_KEY` and `ngrok config add-api-key`. Point the user to https://dashboard.ngrok.com/access-tokens, tell them which scopes the task needs, and have them set the token as the provider/operator credential or `NGROK_API_KEY`. `ngrok-surfaces` lists the scopes for common resources. An authtoken does not work here.
+**IaC and the REST API:** an access token goes wherever an API key goes, including `NGROK_API_KEY` and `ngrok config add-api-key`. Point the user to https://dashboard.ngrok.com/access-tokens, tell them which scopes the task needs, and have them set the token as the provider/operator credential or `NGROK_API_KEY`. The CLI reference in `ngrok-surfaces` lists the scopes for common resources. An authtoken does not work here.
 
 Before you ask for a token, check whether the ngrok MCP server is connected. If it is, a one-off account resource such as a vault, a secret, or a cloud endpoint needs no token. `ngrok-surfaces` says when to use which.
 

@@ -116,6 +116,10 @@ NGROK_CLIENT_SOURCE=skills/{SKILL} ngrok api secrets create --name "stripe-signi
 `NGROK_AUTHTOKEN`. Use an **access token** with the scopes for the resource, or an
 existing API key. An agent authtoken does not work. See `api.md`.
 
+Scopes to create each resource: `endpoints:write` for cloud endpoints, `domains:write`
+for `reserved-domains`, `tcp-addrs:write` for `reserved-addrs`, and `vaults:write` for
+vaults and secrets.
+
 ## Notes for agents
 
 - Run these yourself rather than handing the user instructions.
