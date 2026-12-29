@@ -3,7 +3,7 @@
 ngrok publishes a library on top of the SDK for some web frameworks. In an app on one of
 them, use the library rather than writing SDK code by hand. The library hooks into the
 app's startup and shutdown, so the endpoint comes up and goes down with the app. This is
-still the SDK surface: it uses an authtoken, and the endpoint lives with the process.
+still the SDK surface: it uses the same token, and the endpoint lives with the process.
 
 The library changes the app's code. Tell the user before you add it.
 
@@ -35,7 +35,7 @@ example in production. Without the `os-maven-plugin` extension, Maven can't reso
 SDK's native library. It has no pooling or binding settings, so use the CLI when the
 user needs either.
 
-Each library reads the authtoken from `NGROK_AUTHTOKEN`. `@ngrok/nextjs` also reads it
+Each library reads an access token or authtoken from `NGROK_AUTHTOKEN`. `@ngrok/nextjs` also reads it
 from `.env.local` in the project root. Without a reserved domain, each one uses the
 account's dev domain.
 

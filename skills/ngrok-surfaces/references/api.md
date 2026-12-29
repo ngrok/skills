@@ -18,7 +18,7 @@ curl -X POST https://api.ngrok.com/reserved_addrs \
   -d '{"description": "..", "region": "us"}'
 ```
 
-- **API key, not an agent authtoken.** The two are not interchangeable. Keys come from https://dashboard.ngrok.com/api-keys. See `ngrok-setup`.
+- **An access token or an API key, not an agent authtoken.** Use an access token for new work: it does only what its scopes allow. Create one at https://dashboard.ngrok.com/access-tokens and set it as `NGROK_API_KEY`. A missing scope returns ERR_NGROK_29001, which names the scope. See `ngrok-setup`.
 - **`Ngrok-Version: 2` is required** on every request. Omitting it is the most common first-call failure.
 - Every resource also has a CLI form (`ngrok api endpoints create --api-key ..`) and official API clients exist for Go, Python, JavaScript, Rust, and .NET. Prefer the client library in a real codebase; the curl form is here because it maps 1:1 to whatever client the user is on.
 
@@ -94,4 +94,4 @@ Error bodies carry a machine-readable `error_code` (for example `ERR_NGROK_226`)
 
 - If the user is writing a provisioner, hand them idempotency: key off their own identifier, check before create, and make the whole sequence retry-safe. A half-provisioned sandbox is the normal failure, not an exotic one.
 - Do not invent fields. If a resource seems to be missing a field the user wants (as with Service User metadata), say so and work around it rather than emitting a body the API will reject.
-- API keys and authtokens are different credentials with different blast radii. Do not suggest reusing one for the other.
+- An API key administers the whole account, and an authtoken only starts agents. Neither works in place of the other. An access token works as both, so give each one only the scopes its job needs, and never put the controlplane's token in a workload.

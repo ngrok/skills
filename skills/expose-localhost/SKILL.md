@@ -15,7 +15,7 @@ Expose a local service to the public internet using ngrok. Optionally add OAuth,
 ## Prerequisites
 
 - ngrok CLI installed (`ngrok` command available)
-- Auth token configured (`ngrok config add-authtoken <TOKEN>`)
+- An access token with the `tunnel:start` scope, or an authtoken, configured (`ngrok config add-authtoken <TOKEN>`)
 
 ## Workflow
 
@@ -27,7 +27,7 @@ Silently verify ngrok is ready:
 ngrok config check
 ```
 
-If auth token missing, tell user to run: `ngrok config add-authtoken <TOKEN>` (get token at https://dashboard.ngrok.com/get-started/your-authtoken)
+If no token is set, tell the user to create an access token with the `tunnel:start` scope at https://dashboard.ngrok.com/access-tokens, then run: `ngrok config add-authtoken <TOKEN>`
 
 Then **ask all questions upfront** before doing anything:
 
@@ -242,8 +242,8 @@ Reserved TCP addresses need a paid plan and keep billing until deleted.
 
 Pick how to reserve it from "Account resources" in `ngrok-surfaces`. If the user
 manages ngrok as code, add the address there. If not, and the ngrok MCP server is
-connected, use `gw_reserve_tcp_address`, and do not ask for an API key. Otherwise,
-use an API key:
+connected, use `gw_reserve_tcp_address`, and do not ask for a token. Otherwise,
+use an access token with the `tcp-addrs:write` scope, or an existing API key:
 
 ```bash
 NGROK_CLIENT_SOURCE=skills/expose-localhost ngrok api reserved-addrs create --description "SSH for {NAME}" --region us
@@ -279,7 +279,7 @@ NGROK_CLIENT_SOURCE=skills/expose-localhost ngrok tcp {PORT} --url tcp://{ADDR} 
 
 Only use if the user explicitly needs a URL that persists after the agent stops (e.g., webhooks, long-lived integrations).
 
-Requires the ngrok MCP server or an API key. If the user manages ngrok as code, add the endpoint there instead. If not, and the MCP server is connected, use it and do not ask for an API key: `gw_reserve_domain` and `gw_create_cloud_endpoint` replace steps 1 and 2, and `delete_resource` replaces step 4. Otherwise the user sets an API key with `ngrok config add-api-key <KEY>` (from https://dashboard.ngrok.com/api-keys). See `ngrok-surfaces` for the order to pick in.
+Requires the ngrok MCP server or an access token. If the user manages ngrok as code, add the endpoint there instead. If not, and the MCP server is connected, use it and do not ask for a token: `gw_reserve_domain` and `gw_create_cloud_endpoint` replace steps 1 and 2, and `delete_resource` replaces step 4. Otherwise the user creates an access token with the `domains:write` and `endpoints:write` scopes at https://dashboard.ngrok.com/access-tokens, and sets it with `ngrok config add-api-key <TOKEN>`. An API key that is already set works too. See `ngrok-surfaces` for the order to pick in.
 
 1. Reserve domain:
 

@@ -6,7 +6,12 @@ For ngrok resources known at deploy time and checked into a repo. If the set of
 resources is not known in advance - one per tenant, sandbox, or device - use the
 REST API instead (`api.md`), not generated Terraform.
 
-Authenticate the provider with an ngrok **API key**, not an agent authtoken.
+Authenticate the provider with an ngrok **access token**, set as `NGROK_API_KEY` or
+`api_key`. Give it the scopes for the resources you manage. An agent authtoken does not
+work here. A setup that already uses an API key keeps working.
+
+An access token cannot create API keys. If the config creates `ngrok_api_key` resources,
+authenticate with an API key instead. Otherwise the apply fails with ERR_NGROK_265.
 
 ## Cloud endpoint with a policy
 

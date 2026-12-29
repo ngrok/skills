@@ -5,7 +5,9 @@ Source of truth: <https://ngrok.com/docs/agent-sdks/> and each SDK's own docs.
 For embedding ngrok in a running program. The endpoint comes up when the app starts
 and dies with it - no separate agent process to install or supervise.
 
-Authenticate with an agent **authtoken**, normally from `NGROK_AUTHTOKEN`.
+Authenticate with an ngrok **access token** that has the `tunnel:start` scope, normally
+from `NGROK_AUTHTOKEN`. The SDKs take it wherever they take an authtoken, and existing
+authtokens keep working.
 
 If ngrok publishes a library for the app's web framework, use it instead of the code
 below. See `frameworks.md`.
@@ -17,7 +19,7 @@ string (or a file path, where the SDK supports it).
 
 1. Import the SDK.
 2. Start a listener or forwarder against your local port or handler.
-3. Supply the authtoken, usually from the environment.
+3. Supply the token, usually from the environment.
 4. Attach the Traffic Policy.
 5. For a private receiver, give it a `.internal` URL.
 
