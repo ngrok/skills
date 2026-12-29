@@ -287,7 +287,7 @@
         "depth": 0,
         "desc": "Map of key-value headers of the custom response to be sent back. If `content-type` is not included in `headers`, this action will attempt to infer the correct `content-type`. Maximum properties `10`.",
         "values": [],
-        "raw": "\n  <p>\n    Map of key-value headers of the custom response to be sent back. If\n    `content-type` is not included in `headers`, this action will attempt to\n    infer the correct `content-type`. Maximum properties `10`.\n  </p>\n"
+        "raw": "\n  <p>\n    Map of key-value headers of the custom response to be sent back.\n    If `content-type` is not included in `headers`, this action will attempt to infer the correct `content-type`.\n    Maximum properties `10`.\n  </p>\n"
       }
     ],
     "results": [],
@@ -366,7 +366,7 @@
           "`halt` (default)",
           "`continue`"
         ],
-        "raw": "\n  <p>\n    Whether or not further actions in the Traffic Policy should run if there\n    is an error.\n  </p>\n  <ConfigEnum>\n     \n     \n  </ConfigEnum>\n"
+        "raw": "\n  <p>\n    Whether or not further actions in the Traffic Policy should run if there is an error.\n  </p>\n  <ConfigEnum>\n     \n     \n  </ConfigEnum>\n"
       }
     ],
     "results": [
@@ -1305,7 +1305,7 @@
         "depth": 0,
         "desc": "Behavior if there is an error processing rules. Must be one of either `\"continue\"` or `\"halt\"` (default `\"halt\"`). For more information, see the Managing fallback behavior section.",
         "values": [],
-        "raw": "\n    <p>Behavior if there is an error processing rules.\n    Must be one of either <code>\"continue\"</code> or <code>\"halt\"</code> (default <code>\"halt\"</code>).</p>\n    <p>For more information, see the [Managing fallback behavior](#managing-fallback-behavior-on-error) section.</p>\n"
+        "raw": "\n    <p>Behavior if there is an error processing rules.\n    Must be one of either <code>\"continue\"</code> or <code>\"halt\"</code> (default <code>\"halt\"</code>).</p>\n    <p>For more information, see the [Managing fallback behavior](#managing-fallback-behavior-on_error) section.</p>\n"
       },
       {
         "name": "process_body",
@@ -1398,7 +1398,7 @@
         "depth": 0,
         "desc": "Behavior if there is an error processing rules. Must be one of either `\"continue\"` or `\"halt\"` (default `\"halt\"`). For more information, see the Managing fallback behavior section.",
         "values": [],
-        "raw": "\n        <p>Behavior if there is an error processing rules.\n        Must be one of either <code>\"continue\"</code> or <code>\"halt\"</code> (default <code>\"halt\"</code>).</p>\n        <p>For more information, see the [Managing fallback behavior](#managing-fallback-behavior-on-error) section.</p>\n    "
+        "raw": "\n        <p>Behavior if there is an error processing rules.\n        Must be one of either <code>\"continue\"</code> or <code>\"halt\"</code> (default <code>\"halt\"</code>).</p>\n        <p>For more information, see the [Managing fallback behavior](#managing-fallback-behavior-on_error) section.</p>\n    "
       },
       {
         "name": "process_body",
@@ -2037,6 +2037,16 @@
         "desc": "The maximum TLS version to support. Must be one of `1.2` or `1.3`.",
         "values": [],
         "raw": "\n  The maximum TLS version to support.\n  Must be one of `1.2` or `1.3`.\n"
+      },
+      {
+        "name": "handshake_timeout",
+        "type": "duration",
+        "required": false,
+        "cel": false,
+        "depth": 0,
+        "desc": "The longest time a client may take to complete the TLS handshake, as a duration string. Must be from `1s` to `10s`.",
+        "values": [],
+        "raw": "\n  The longest time a client may take to complete the TLS handshake, as a duration string.\n  Must be from `1s` to `10s`.\n"
       },
       {
         "name": "server_private_key",
