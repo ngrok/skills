@@ -1,6 +1,6 @@
 ---
 name: provision-sandbox-access
-description: Give every sandbox, container, device, or tenant its own isolated ngrok endpoint, provisioned programmatically at runtime from a controlplane. Covers the per-workload resource set - service user, reserved address or domain, ACL-scoped authtoken, cloud endpoint forwarding to a private internal endpoint - plus the agent config that runs inside the workload, and teardown. Use when the user is building a platform that spins up isolated environments.
+description: Give every sandbox, container, device, or tenant its own isolated ngrok endpoint, provisioned programmatically at runtime from a controlplane. Covers the per-workload resource set - service user, reserved address or domain, ACL-scoped authtoken, cloud endpoint forwarding to a private internal endpoint - plus the agent config that runs inside the workload, and teardown. Also covers shipping the agent onto customer networks as a system service, including a custom-branded, signed agent with Fleet Connector. Use when the user is building a platform that spins up isolated environments, or says "roll ngrok out across our customers' sites", "install our own branded agent on customer machines", or "our customers' security team needs to review the agent".
 license: MIT
 metadata:
   author: ngrok
@@ -114,6 +114,17 @@ ngrok start --all --config /path/to/ngrok.yml
 
 The authtoken comes from `NGROK_AUTHTOKEN` in the environment rather than the config file, so the token never lands on disk in the image. See `ngrok-surfaces` for the config surface generally, and `references/sandbox-ssh.md` for the full sandbox-container walkthrough including binary download and the embedded-SDK alternative.
 
+### On a customer's network
+
+When the workload is a machine on a customer's network (a store, a clinic, a factory floor) and your software installs there, the agent runs as a system service that survives reboots, not from a startup script. There are two ways to ship it:
+
+- **The standard ngrok agent as a background service.** It's signed by ngrok, so there's nothing to build: `ngrok service install --config <PATH>` on each machine. Use this by default. Docs: https://ngrok.com/docs/gateway/site-to-site-connectivity/background-service
+- **Fleet Connector**, a reference agent built on the ngrok Go SDK that you fork, rename, sign, and package as your own MSI, `.deb`, or `.rpm`. Use it when the customer's security review needs your company's name on the binary, the service, and the installer, or when you want to push signed updates to Windows machines from the ngrok dashboard or API. Docs: https://ngrok.com/docs/gateway/site-to-site-connectivity/fleet-connector
+
+Ask which one fits before you recommend Fleet Connector. It means maintaining a fork, a build, and a code-signing certificate, which isn't worth it if the standard agent passes review.
+
+With Fleet Connector, generate one config file per site on the build machine with `fleetconnect gen-config`, and pass it to the installer. Each site's config gets that site's own ACL-scoped authtoken (step 3) and an internal endpoint (`--binding internal`) whose URL matches the cloud endpoint's `forward-internal` target. Read the docs page for the exact flags and the build steps. Don't write them from memory.
+
 Three strings must agree exactly: the internal URL in the agent config, the `forward-internal` target in the cloud endpoint's policy, and the `bind:` rule in the ACL. A mismatch fails as "the endpoint is up but nothing reaches it" or as an agent that cannot start at all. Generate all three from the same UUID in one function.
 
 ## Tear it down
@@ -126,7 +137,7 @@ Then run reconciliation anyway. Provisioning is a multi-call sequence that will 
 
 **Ephemeral dev sandboxes.** The case above. SSH over a reserved TCP address, one per sandbox, torn down with the sandbox. Full walkthrough in `references/sandbox-ssh.md`.
 
-**Customer-premises devices or networks.** Same resource set, longer-lived. One service user and ACL-scoped token per customer site so a compromise at one customer cannot touch another. Often several internal endpoints behind one agent (SSH, RDP, a database), each with its own cloud endpoint.
+**Customer-premises devices or networks.** Same resource set, longer-lived. One service user and ACL-scoped token per customer site so a compromise at one customer cannot touch another. Often several internal endpoints behind one agent (SSH, RDP, a database), each with its own cloud endpoint. The agent ships as a system service, either the standard agent or a branded Fleet Connector build. See "On a customer's network" in step 5.
 
 **Per-developer preview environments.** A wildcard reserved domain and one cloud endpoint can serve everyone, routing on hostname to `<alias>.internal`, with a per-developer token scoped `bind:<alias>.internal`. See `secure-endpoint` for the access-control side.
 
