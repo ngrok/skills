@@ -1,6 +1,6 @@
 ---
 name: receive-webhooks
-description: Receive and verify inbound webhooks from providers like Stripe, GitHub, Twilio, Slack, or Shopify and deliver them to a local or private service without exposing that service to the public internet. Verify signatures at the edge with no app code; route third-party callbacks to a service behind a firewall, including regulated (HIPAA/PCI) environments or a centralized webhook gateway shared across teams. Use when the user needs to receive, test, or debug webhooks locally, wants signature verification without writing it, or must route callbacks to a private service.
+description: Receive webhooks from Stripe, GitHub, Twilio, Slack, Shopify, and 70+ other providers on a local or private service, with signatures verified by ngrok. Use when the user needs to receive, test, or debug webhooks locally, wants signature verification without writing code, or must route callbacks to a service behind a firewall, including HIPAA or PCI environments and webhook gateways shared across teams.
 license: MIT
 metadata:
   author: ngrok

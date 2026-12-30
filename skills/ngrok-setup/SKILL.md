@@ -1,6 +1,6 @@
 ---
 name: ngrok-setup
-description: Get authenticated and ready to use ngrok on whatever surface the task needs - agent CLI, an SDK, or infrastructure-as-code. Detects what is already installed, walks the one-time authtoken step, and routes to the right surface. Use before other ngrok tasks, or whenever an ngrok command fails with an authentication or configuration error. Use when the user says "set up ngrok", "install ngrok", "add my authtoken", "ngrok isn't authenticated", "getting an auth error from ngrok", or "connect the ngrok MCP server".
+description: Install and authenticate ngrok, then pick the right surface for the task - the agent CLI, an SDK, the API, or infrastructure-as-code. Use before other ngrok tasks, or when an ngrok command fails with an authentication or configuration error. Use when the user says "set up ngrok", "install ngrok", "add my authtoken", "ngrok isn't authenticated", "getting an auth error from ngrok", or "connect the ngrok MCP server".
 license: MIT
 metadata:
   author: ngrok
